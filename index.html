@@ -1,0 +1,1240 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Fe en Juego: concurso bíblico católico estilo show de TV para parroquias, catequesis y familias.">
+<title>Fe en Juego</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@700;900&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800;6..12,900&display=swap">
+<style>
+/* Layout: teatro de concurso. Telón de terciopelo que se abre sobre un escenario nocturno; rosetón de vitral girando detrás del título; panel de pregunta con reloj circular. Un solo look oscuro, deliberado, pensado para proyector. */
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+:root{
+  --night:#070d26;      /* fondo del escenario */
+  --royal:#13235e;
+  --royal-2:#1d3384;
+  --gold:#f5c95a;       /* oro de custodia */
+  --gold-deep:#b3801c;
+  --marian:#58a6ff;     /* azul mariano */
+  --velvet:#8e1426;     /* telón */
+  --crimson:#e0475b;
+  --ok:#2fd27c;
+  --ink:#f5f2ff;
+  --muted:#a8b2da;
+  --f-deco:"Cinzel Decorative","Cinzel",Georgia,serif;
+  --f-display:"Cinzel","Trajan Pro",Georgia,serif;
+  --f-body:"Nunito Sans","Segoe UI",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--night);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.45;overflow-x:hidden;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+#fx{position:fixed;inset:0;z-index:60;pointer-events:none}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding-block:16px 36px;display:flex;flex-direction:column;gap:20px;min-height:100%}
+
+/* ============ TELÓN DE APERTURA ============ */
+.intro{position:fixed;inset:0;z-index:80;display:grid;place-items:center;overflow:hidden;cursor:pointer}
+.curtain{position:absolute;top:0;bottom:0;width:51%;
+  background:
+    linear-gradient(90deg,rgba(0,0,0,.45),transparent 12%,transparent 88%,rgba(0,0,0,.45)),
+    repeating-linear-gradient(90deg,#4a0710 0,#7d1020 2.2%,#b31d33 4.2%,#d1334a 5%,#9c1728 6.6%,#5c0a16 8.6%);
+  box-shadow:inset 0 -80px 120px rgba(0,0,0,.6);transition:transform 1.8s cubic-bezier(.7,0,.2,1)}
+.curtain.l{left:0;transform-origin:left top}
+.curtain.r{right:0;transform-origin:right top}
+.intro.open .curtain.l{transform:translateX(-102%) skewX(4deg)}
+.intro.open .curtain.r{transform:translateX(102%) skewX(-4deg)}
+.valance{position:absolute;top:0;left:0;right:0;height:64px;z-index:2;
+  background:repeating-radial-gradient(circle at 50% -10px,#b31d33 0 30px,#7d1020 31px 44px,transparent 45px) 0 0/90px 64px,linear-gradient(#5c0a16,#8e1426);
+  border-bottom:4px solid var(--gold);box-shadow:0 8px 30px rgba(0,0,0,.6);transition:transform 1.4s .4s ease-in}
+.intro.open .valance{transform:translateY(-110%)}
+.intro .spot{position:absolute;inset:0;background:radial-gradient(ellipse 40% 55% at 50% 55%,rgba(255,236,190,.22),transparent 70%);pointer-events:none;z-index:1}
+.intro .card{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding-inline:16px;transition:transform .9s cubic-bezier(.6,0,.3,1),opacity .7s}
+.intro.open .card{transform:scale(1.6);opacity:0}
+.emblem{position:relative;width:min(240px,46vw);aspect-ratio:1;max-width:100%;border-radius:50%;padding:8px;background:conic-gradient(from var(--a),#b3801c,#fff3c4,#f5c95a,#b3801c,#fff3c4,#b3801c);animation:turn 6s linear infinite;box-shadow:0 0 60px rgba(245,201,90,.55),0 0 0 6px rgba(0,0,0,.35)}
+.emblem canvas{width:100%;height:100%;border-radius:50%;display:block;animation:spin 60s linear infinite}
+@keyframes turn{to{--a:360deg}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.intro .presents{font-size:.78rem;letter-spacing:.42em;text-transform:uppercase;font-weight:900;color:#ffd9de;text-shadow:0 2px 6px #000}
+.bigLogo{margin:0;font-family:var(--f-deco);font-weight:900;font-size:clamp(3rem,11vw,7rem);line-height:.95;letter-spacing:.02em;
+  background:linear-gradient(100deg,#b3801c 0%,#ffe9a8 22%,#f5c95a 40%,#fff8e0 50%,#f5c95a 60%,#b3801c 100%);background-size:250% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s ease-in-out infinite;filter:drop-shadow(0 5px 0 #3a0610) drop-shadow(0 0 30px rgba(245,201,90,.5))}
+.enterBtn{margin-top:6px;border:0;border-radius:999px;padding:16px 30px;font-family:var(--f-display);font-weight:900;font-size:1.1rem;letter-spacing:.14em;color:#1a1300;
+  background:linear-gradient(180deg,#fff0b8,var(--gold) 50%,var(--gold-deep));box-shadow:0 7px 0 #6d4c0c,0 0 50px rgba(245,201,90,.6);animation:pulse 2s ease-in-out infinite}
+.intro small{color:#ffd9de;font-weight:700;opacity:.8}
+
+/* ============ BARRA SUPERIOR ============ */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:900;letter-spacing:.12em;font-size:1rem;color:var(--gold)}
+.brand svg{width:30px;height:30px;animation:spin 18s linear infinite}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.tbtn{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:999px;padding:7px 13px;font-size:.84rem;font-weight:800;color:var(--muted);transition:.2s}
+.tbtn:hover{color:var(--ink);border-color:var(--gold);background:rgba(245,201,90,.1)}
+.tbtn[aria-pressed="false"]{opacity:.55;text-decoration:line-through}
+.tbtn svg{width:16px;height:16px}
+
+/* ============ MARQUESINA ============ */
+.marquee{position:relative;text-align:center;padding:40px 20px 30px;border-radius:28px;overflow:hidden;isolation:isolate;
+  background:radial-gradient(ellipse 80% 120% at 50% 0%,#2a47b0 0%,#15276a 45%,#0c1745 100%);
+  border:3px solid var(--gold);box-shadow:0 0 0 7px rgba(245,201,90,.14),0 0 80px rgba(88,166,255,.25),0 30px 70px rgba(0,0,0,.5)}
+.marquee .rose{position:absolute;left:50%;top:50%;width:min(560px,120%);aspect-ratio:1;translate:-50% -50%;z-index:-1;opacity:.32;border-radius:50%;animation:spin 90s linear infinite;
+  -webkit-mask:radial-gradient(circle,#000 40%,transparent 70%);mask:radial-gradient(circle,#000 40%,transparent 70%)}
+.bulbs{position:absolute;inset:9px;border-radius:21px;pointer-events:none;padding:6px;
+  background:radial-gradient(circle,#fff3c4 0 2.5px,rgba(245,201,90,.6) 3px,transparent 4.5px) 0 0/24px 24px;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:chase 1.2s steps(2) infinite}
+@keyframes chase{50%{background-position:12px 0;opacity:.6}}
+.eyebrow{font-size:.75rem;letter-spacing:.32em;text-transform:uppercase;font-weight:900;color:#cfe3ff}
+.logo{position:relative;font-family:var(--f-deco);font-weight:900;font-size:clamp(2.8rem,10vw,6.2rem);line-height:.95;margin:8px 0 0;letter-spacing:.02em;
+  background:linear-gradient(100deg,#b3801c 0%,#ffe9a8 22%,#f5c95a 40%,#fff8e0 50%,#f5c95a 60%,#b3801c 100%);background-size:250% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s ease-in-out infinite;filter:drop-shadow(0 4px 0 rgba(0,0,0,.45)) drop-shadow(0 0 30px rgba(245,201,90,.35));text-wrap:balance}
+@keyframes shine{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+.tag{margin:14px auto 0;max-width:48ch;color:#dde3fb;font-size:1.05rem;text-wrap:balance;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.tag b{color:var(--gold)}
+.stats{display:flex;justify-content:center;gap:clamp(14px,4vw,40px);margin-top:20px;flex-wrap:wrap}
+.stat{display:flex;flex-direction:column;align-items:center}
+.stat b{font-family:var(--f-display);font-size:1.8rem;color:var(--ink);line-height:1;font-variant-numeric:tabular-nums}
+.stat span{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:800;margin-top:4px}
+
+/* ============ CONFIGURACIÓN ============ */
+.sec-title{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.sec-title h2{margin:0;font-family:var(--f-display);font-size:1.25rem;letter-spacing:.1em;color:var(--gold)}
+.linkbtn{background:none;border:0;color:var(--marian);font-weight:800;font-size:.88rem;padding:4px 2px}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.cat{position:relative;text-align:left;display:flex;gap:12px;align-items:center;padding:14px;border-radius:18px;border:2px solid rgba(255,255,255,.1);
+  background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));transition:transform .18s,border-color .2s,background .2s,box-shadow .2s,opacity .2s;min-width:0}
+.cat:hover{transform:translateY(-3px)}
+.cat .ic{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--c);transition:.2s}
+.cat .ic svg{width:28px;height:28px}
+.cat .t{display:flex;flex-direction:column;min-width:0}
+.cat .t b{font-weight:900;line-height:1.2}
+.cat .t span{font-size:.8rem;color:var(--muted);font-weight:700}
+.cat .chk{position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.25);display:grid;place-items:center;font-size:.8rem;font-weight:900;color:transparent;transition:.2s}
+.cat[aria-pressed="true"]{border-color:var(--c);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 26%,transparent),rgba(255,255,255,.03));box-shadow:0 8px 30px color-mix(in srgb,var(--c) 30%,transparent)}
+.cat[aria-pressed="true"] .ic{background:var(--c);color:#0a1030}
+.cat[aria-pressed="true"] .chk{background:var(--c);border-color:var(--c);color:#0a1030}
+.cat[aria-pressed="false"]{opacity:.55}
+
+.feature{position:relative;overflow:hidden;display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:20px 22px;border-radius:22px;border:2px solid rgba(88,166,255,.55);
+  background:radial-gradient(ellipse 60% 140% at 0% 50%,rgba(88,166,255,.35),transparent 70%),linear-gradient(120deg,#132a72,#0d1a4c);box-shadow:0 0 40px rgba(88,166,255,.2)}
+.feature::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.12) 50%,transparent 70%) -200% 0/200% 100% no-repeat;animation:gleam 6s ease-in-out infinite;pointer-events:none}
+@keyframes gleam{0%,55%{background-position:-200% 0}100%{background-position:200% 0}}
+.feature .seal{flex:none;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff 0,#cfe3ff 30%,var(--marian) 75%);color:#0b1846;font-family:var(--f-deco);font-weight:900;font-size:2rem;box-shadow:0 0 0 4px rgba(255,255,255,.2),0 0 30px rgba(88,166,255,.6);animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-5px)}}
+.feature .txt{flex:1 1 260px;min-width:0}
+.feature h3{margin:0;font-family:var(--f-deco);font-size:1.35rem;letter-spacing:.04em}
+.feature p{margin:4px 0 0;color:#cfe3ff;font-size:.95rem}
+.feature button{position:relative;z-index:1;border:0;border-radius:14px;padding:12px 18px;font-weight:900;background:#fff;color:#0b1846;box-shadow:0 5px 0 #8fb6ea}
+.feature button:active{transform:translateY(3px);box-shadow:0 2px 0 #8fb6ea}
+
+.panel{background:rgba(12,22,64,.78);backdrop-filter:blur(6px);border:1px solid rgba(245,201,90,.28);border-radius:22px;padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:820px){.panel{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:9px;min-width:0}
+.label{font-size:.72rem;text-transform:uppercase;letter-spacing:.16em;color:var(--muted);font-weight:900}
+.seg{display:flex;flex-wrap:wrap;gap:6px;padding:5px;border-radius:16px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.08);width:fit-content;max-width:100%}
+.seg button{border:0;background:transparent;border-radius:11px;padding:8px 13px;font-weight:800;font-size:.92rem;color:var(--muted);transition:.2s}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed="true"]{background:linear-gradient(180deg,#ffe28f,var(--gold));color:#1a1300;box-shadow:0 3px 12px rgba(245,201,90,.35)}
+.teams{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:480px){.teams{grid-template-columns:1fr}}
+.team-in{display:flex;align-items:center;gap:10px;background:color-mix(in srgb,var(--c) 12%,rgba(255,255,255,.03));border-radius:14px;padding:6px 12px;border:2px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.team-in .av{flex:none;width:30px;height:30px;border-radius:50%;background:var(--c);display:grid;place-items:center;font-weight:900;color:#0a1030;font-size:.85rem}
+.team-in input{flex:1;min-width:0;background:transparent;border:0;color:var(--ink);font:inherit;font-weight:800;padding:7px 0}
+.note{font-size:.86rem;color:var(--muted);margin:0}
+.note b{color:var(--ink)}
+.go{position:relative;overflow:hidden;border:0;border-radius:18px;padding:18px 24px;font-family:var(--f-display);font-weight:900;font-size:clamp(1.15rem,3vw,1.5rem);letter-spacing:.1em;color:#1a1300;
+  background:linear-gradient(180deg,#fff0b8,var(--gold) 45%,var(--gold-deep));box-shadow:0 7px 0 #6d4c0c,0 0 40px rgba(245,201,90,.35);animation:pulse 2.4s ease-in-out infinite}
+.go::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);animation:sweepBtn 3s ease-in-out infinite}
+@keyframes sweepBtn{0%,60%{left:-60%}100%{left:130%}}
+@keyframes pulse{50%{box-shadow:0 7px 0 #6d4c0c,0 0 70px rgba(245,201,90,.65)}}
+.go:active{transform:translateY(4px);box-shadow:0 3px 0 #6d4c0c}
+.go:disabled{filter:grayscale(1);opacity:.5;animation:none}
+.startbar{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+
+/* ============ MARCADOR ============ */
+.board{display:flex;gap:10px;flex-wrap:wrap}
+.score{position:relative;flex:1 1 160px;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:16px;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--c) 14%,rgba(255,255,255,.04)),rgba(255,255,255,.02));border:2px solid color-mix(in srgb,var(--c) 30%,transparent);transition:.3s;min-width:0}
+.score .av{flex:none;width:34px;height:34px;border-radius:50%;background:var(--c);display:grid;place-items:center;font-weight:900;color:#0a1030}
+.score .nm{flex:1;font-weight:800;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.score .pts{font-family:var(--f-display);font-weight:900;font-size:1.55rem;font-variant-numeric:tabular-nums}
+.score .streak{position:absolute;top:-11px;right:10px;font-size:.68rem;font-weight:900;letter-spacing:.06em;padding:2px 9px;border-radius:999px;background:linear-gradient(90deg,#ff6a2b,#ffcf4d);color:#2a1200;animation:pop .4s}
+.score.on{border-color:var(--c);transform:translateY(-3px) scale(1.02);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 30%,transparent),0 10px 34px color-mix(in srgb,var(--c) 45%,transparent)}
+.score.hot{border-color:#ff8a3d;animation:fire 1s ease-in-out infinite alternate}
+@keyframes fire{from{box-shadow:0 0 14px rgba(255,106,43,.5),inset 0 -6px 18px rgba(255,106,43,.25)}to{box-shadow:0 0 34px rgba(255,190,60,.75),inset 0 -10px 24px rgba(255,160,40,.35)}}
+.score.bump .pts{animation:bump .6s}
+@keyframes bump{30%{transform:scale(1.4);color:var(--gold)}}
+@keyframes pop{from{transform:scale(0)}}
+
+/* ============ PREGUNTA ============ */
+.stage{position:relative;padding-top:46px;perspective:1400px}
+.ring{position:absolute;top:0;left:50%;transform:translateX(-50%);width:96px;height:96px;z-index:3;border-radius:50%;background:radial-gradient(circle,#1d3384 60%,#0c1745);box-shadow:0 0 0 4px var(--gold),0 10px 30px rgba(0,0,0,.5)}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:8}
+.ring .tr{stroke:rgba(255,255,255,.1)}
+.ring .pr{stroke:var(--ok);stroke-linecap:round;transition:stroke .3s}
+.ring.low .pr{stroke:var(--crimson)}
+.ring.low{animation:throb .5s ease-in-out infinite alternate}
+@keyframes throb{to{box-shadow:0 0 0 4px var(--crimson),0 0 34px rgba(224,71,91,.7)}}
+.ring .n{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--f-display);font-weight:900;font-size:2rem;font-variant-numeric:tabular-nums}
+.ring.off .n{font-size:1.6rem}
+
+.qpanel{position:relative;border-radius:26px;padding:62px clamp(14px,3vw,34px) 26px;
+  background:radial-gradient(ellipse 90% 60% at 50% 0%,#2a47b0,#15276a 55%,#0e1b50) padding-box,linear-gradient(var(--gold),var(--gold)) border-box;
+  border:3px solid transparent;box-shadow:0 0 0 7px rgba(245,201,90,.12),0 30px 70px rgba(0,0,0,.5);display:flex;flex-direction:column;gap:18px;transition:box-shadow .3s,transform .25s ease-out;transform-style:preserve-3d}
+.qpanel.gold{background:radial-gradient(ellipse 90% 60% at 50% 0%,#6b4b12,#3b2a0c 50%,#1d1406) padding-box,conic-gradient(from var(--a),#b3801c,#fff3c4,#f5c95a,#b3801c,#fff8e0,#b3801c) border-box;
+  border-width:5px;animation:turn 3s linear infinite;box-shadow:0 0 0 7px rgba(245,201,90,.25),0 0 90px rgba(245,201,90,.45)}
+.qpanel.gold .opt:not(.right):not(.wrong):not(.pick){--edge:linear-gradient(180deg,#fff3c4,#b3801c)}
+.qpanel.gold .opt:not(.right):not(.wrong):not(.pick) .face{background:linear-gradient(180deg,#7a5a1c,#4d370d 48%,#3a2a0a 52%,#5a4213)}
+.qpanel.flash-ok{box-shadow:0 0 0 7px rgba(47,210,124,.45),0 0 110px rgba(47,210,124,.5)}
+.qpanel.flash-bad{animation:shake .45s;box-shadow:0 0 0 7px rgba(224,71,91,.45),0 0 110px rgba(224,71,91,.45)}
+@keyframes shake{20%{transform:translateX(-10px) rotate(-.4deg)}40%{transform:translateX(8px) rotate(.3deg)}60%{transform:translateX(-6px)}80%{transform:translateX(3px)}}
+.goldtag{align-self:center;font-family:var(--f-display);font-weight:900;letter-spacing:.2em;font-size:.85rem;color:#2a1c00;padding:6px 16px;border-radius:999px;background:linear-gradient(90deg,#b3801c,#fff3c4,#f5c95a,#b3801c);background-size:200% 100%;animation:shine 2s linear infinite}
+.qmeta{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--muted)}
+.pill.cat-p{background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--c)}
+.pill .stars{letter-spacing:0;color:var(--gold)}
+.turn{display:inline-flex;align-items:center;gap:8px;font-weight:900;padding:6px 14px;border-radius:999px;background:var(--c);color:#0a1030}
+.qtext{margin:0;text-align:center;font-weight:900;font-size:clamp(1.35rem,3.6vw,2.35rem);line-height:1.22;text-wrap:balance;padding:6px 6px 2px;text-shadow:0 3px 14px rgba(0,0,0,.45)}
+.qtext .w{display:inline-block;animation:word .5s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes word{from{opacity:0;transform:translateY(14px) scale(.9);filter:blur(4px)}}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;perspective:900px}
+@media (max-width:640px){.opts{grid-template-columns:1fr}}
+.opt{--hx:26px;--edge:linear-gradient(180deg,#b9d0ff,#3f63c9);--poly:polygon(var(--hx) 0,calc(100% - var(--hx)) 0,100% 50%,calc(100% - var(--hx)) 100%,var(--hx) 100%,0 50%);
+  position:relative;display:block;padding:2.5px;border:0;background:var(--edge);clip-path:var(--poly);text-align:left;
+  font-weight:800;font-size:clamp(1rem,2.2vw,1.22rem);transition:transform .15s,opacity .25s,filter .25s}
+.opt .face{position:relative;display:flex;align-items:center;gap:14px;min-height:62px;padding:10px calc(var(--hx) + 4px) 10px calc(var(--hx) - 8px);overflow:hidden;clip-path:var(--poly);
+  background:linear-gradient(180deg,#2f54c2 0%,#1c3383 48%,#132463 52%,#1d3488 100%);transition:background .25s}
+.opt .face::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.25) 50%,transparent 65%) 200% 0/250% 100% no-repeat;transition:background-position .6s;pointer-events:none}
+.opt:hover:not(:disabled) .face::before{background-position:-50% 0}
+.opt:hover:not(:disabled){transform:translateY(-3px) scale(1.01);--edge:linear-gradient(180deg,#fff3c4,var(--gold));filter:brightness(1.12)}
+.opt:active:not(:disabled){transform:translateY(2px)}
+.opt .k{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-display);font-weight:900;font-size:1.05rem;background:radial-gradient(circle at 35% 30%,#fff3c4,var(--gold) 55%,var(--gold-deep));color:#1a1300;box-shadow:0 0 12px rgba(245,201,90,.5)}
+.opt:disabled{cursor:default}
+.opt.flip{animation:flip .65s cubic-bezier(.2,.9,.3,1.25) both}
+@keyframes flip{from{opacity:0;transform:rotateX(-100deg) translateY(12px)}}
+.opt.gone{opacity:.1;transform:scale(.94)}
+.opt.pick{--edge:linear-gradient(180deg,#fff,#f5c95a);animation:suspense .28s ease-in-out infinite alternate}
+.opt.pick .face{background:linear-gradient(180deg,#fff0b8,#f5c95a 50%,#e0ad3c);color:#1a1300}
+.opt.pick .k{background:#1a1300;color:var(--gold)}
+@keyframes suspense{from{filter:brightness(1)}to{filter:brightness(1.3);transform:scale(1.025)}}
+.opt.right{--edge:linear-gradient(180deg,#eafff3,#7cf0b4);animation:win .6s}
+.opt.right .face{background:linear-gradient(180deg,#6ff3ae,#25bb68 50%,#1c9a56);color:#032011}
+.opt.right .k{background:#fff;color:#0b5a30;box-shadow:none}
+.opt.wrong{--edge:linear-gradient(180deg,#ffe1e6,#ff9aa9)}
+.opt.wrong .face{background:linear-gradient(180deg,#ff8a9b,#d23650 50%,#b3243a)}
+.opt.wrong .k{background:#fff;color:#b3243a;box-shadow:none}
+.opt.dim{opacity:.4}
+.stamp{position:absolute;left:50%;top:44%;z-index:6;display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none;translate:-50% -50%;animation:stamp 1.8s cubic-bezier(.2,.9,.3,1.2) forwards}
+.stamp b{font-family:var(--f-deco);font-weight:900;font-size:clamp(2.2rem,8vw,5.4rem);line-height:1;white-space:nowrap;rotate:-6deg}
+.stamp.ok b{color:#9bf7c6;text-shadow:0 5px 0 #0b5a30,0 0 50px rgba(47,210,124,.95)}
+.stamp.bad b{color:#ff9aa9;text-shadow:0 5px 0 #6d1222,0 0 50px rgba(224,71,91,.95)}
+.stamp span{font-family:var(--f-deco);font-weight:900;font-size:clamp(2rem,6vw,3.8rem);color:var(--gold);text-shadow:0 4px 0 #6d4c0c,0 0 30px rgba(245,201,90,.85)}
+@keyframes stamp{0%{opacity:0;transform:scale(3)}16%{opacity:1;transform:scale(.9)}24%{transform:scale(1)}75%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.08) translateY(-30px)}}
+.rays{position:fixed;left:50%;top:46%;width:220vmax;height:220vmax;translate:-50% -50%;z-index:0;pointer-events:none;
+  background:repeating-conic-gradient(from var(--a),rgba(245,201,90,.07) 0 4deg,transparent 4deg 14deg);animation:turn 60s linear infinite;
+  -webkit-mask:radial-gradient(circle,#000 4%,transparent 38%);mask:radial-gradient(circle,#000 4%,transparent 38%)}
+.countdown{position:fixed;inset:0;z-index:70;display:grid;place-items:center;pointer-events:none;background:radial-gradient(circle,rgba(19,35,94,.55),rgba(4,7,24,.94) 70%)}
+.countdown b{font-family:var(--f-deco);font-weight:900;font-size:clamp(4.5rem,22vw,15rem);line-height:1;text-align:center;
+  background:linear-gradient(180deg,#fff8e0,#f5c95a 55%,#b3801c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 0 #6d4c0c) drop-shadow(0 0 50px rgba(245,201,90,.7));animation:cnt .7s cubic-bezier(.2,.9,.3,1.3) both}
+.countdown b.go{font-size:clamp(3rem,13vw,9rem)}
+@keyframes cnt{from{opacity:0;transform:scale(2.6)}}
+@keyframes win{40%{transform:scale(1.06)}}
+.enter{animation:enter .5s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes enter{from{opacity:0;transform:translateY(18px) scale(.97)}}
+
+.life{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.life button{display:inline-flex;align-items:center;gap:8px;border:2px solid rgba(245,201,90,.55);background:rgba(245,201,90,.08);color:var(--gold);border-radius:999px;padding:8px 16px;font-weight:900;font-size:.88rem;transition:.2s}
+.life button:hover:not(:disabled){background:var(--gold);color:#1a1300;transform:translateY(-2px)}
+.life button:disabled{opacity:.28;cursor:not-allowed;filter:grayscale(1)}
+.life svg{width:16px;height:16px}
+
+.reveal{border-radius:18px;padding:16px 18px;background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.12);display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.reveal .txt{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:6px}
+.verdict{font-family:var(--f-display);font-weight:900;font-size:1.35rem}
+.verdict.ok{color:var(--ok)}.verdict.bad{color:var(--crimson)}
+.ref{display:inline-flex;align-items:center;gap:8px;font-weight:900;color:var(--gold);width:fit-content;max-width:100%;padding:4px 12px;border-radius:999px;background:rgba(245,201,90,.12);border:1px solid rgba(245,201,90,.35)}
+.ref:empty{display:none}
+.expl{color:#dbe0f6;margin:0}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.next{border:0;border-radius:14px;padding:13px 22px;font-weight:900;color:#1a1300;background:linear-gradient(180deg,#ffe28f,var(--gold));box-shadow:0 5px 0 #6d4c0c;transition:transform .1s}
+.next:active{transform:translateY(3px);box-shadow:0 2px 0 #6d4c0c}
+.ghost{border:2px solid rgba(255,255,255,.25);background:transparent;border-radius:14px;padding:11px 18px;font-weight:800}
+.ghost:hover{border-color:var(--ink)}
+
+.progress{display:flex;gap:4px;justify-content:center;flex-wrap:wrap}
+.progress i{width:14px;height:6px;border-radius:3px;background:rgba(255,255,255,.12);transition:.3s}
+.progress i.g{box-shadow:0 0 0 1.5px var(--gold)}
+.progress i.done-ok{background:var(--ok)}
+.progress i.done-bad{background:var(--crimson)}
+.progress i.now{background:var(--gold);width:28px}
+.progtxt{text-align:center;color:var(--muted);font-size:.8rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+
+.floatpts{position:absolute;left:50%;top:38%;z-index:5;font-family:var(--f-deco);font-weight:900;font-size:clamp(2.6rem,7vw,4.4rem);color:var(--gold);text-shadow:0 4px 0 #6d4c0c,0 0 34px rgba(245,201,90,.8);pointer-events:none;animation:rise 1.5s ease-out forwards;white-space:nowrap}
+@keyframes rise{0%{opacity:0;transform:translate(-50%,20px) scale(.4)}20%{opacity:1;transform:translate(-50%,0) scale(1.2)}100%{opacity:0;transform:translate(-50%,-100px) scale(1)}}
+.sweep{position:fixed;inset:0;z-index:55;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,240,190,.28) 50%,transparent 65%) -100% 0/200% 100% no-repeat}
+.sweep.go-ok{animation:sweepLight .9s ease-out}
+.sweep.go-bad{background:radial-gradient(ellipse at center,transparent 45%,rgba(224,71,91,.4));animation:vign .7s ease-out}
+@keyframes sweepLight{to{background-position:200% 0}}
+@keyframes vign{from{opacity:1}to{opacity:0}}
+
+/* ============ TELÓN DE TURNO + RULETA ============ */
+.splash{position:fixed;inset:0;z-index:50;display:grid;place-items:center;cursor:pointer;
+  background:radial-gradient(circle,color-mix(in srgb,var(--c) 50%,#070d26) 0%,#070d26 72%);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.splash::before{content:"";position:absolute;inset:-50%;background:repeating-conic-gradient(from var(--a),rgba(255,255,255,.06) 0 8deg,transparent 8deg 20deg);animation:turn 14s linear infinite}
+.splash .in{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;animation:zoom .55s cubic-bezier(.2,.9,.3,1.4) both;max-width:100%}
+.splash .av{width:88px;height:88px;border-radius:50%;background:var(--c);display:grid;place-items:center;font-family:var(--f-display);font-weight:900;font-size:2.4rem;color:#0a1030;box-shadow:0 0 0 6px rgba(255,255,255,.25),0 0 60px var(--c)}
+.splash small{letter-spacing:.3em;text-transform:uppercase;font-weight:900;color:#dbe0f6}
+.splash h2{margin:0;font-family:var(--f-display);font-size:clamp(2rem,7vw,4rem);line-height:1.05;text-wrap:balance}
+@keyframes zoom{from{opacity:0;transform:scale(.6)}}
+.reel{position:relative;width:min(440px,100%);height:72px;overflow:hidden;border-radius:18px;border:3px solid var(--gold);background:linear-gradient(#0a1238,#15276a 50%,#0a1238);box-shadow:0 0 40px rgba(245,201,90,.35),inset 0 0 20px rgba(0,0,0,.7)}
+.reel::before,.reel::after{content:"";position:absolute;left:0;right:0;height:22px;z-index:2;pointer-events:none}
+.reel::before{top:0;background:linear-gradient(#0a1238,transparent)}
+.reel::after{bottom:0;background:linear-gradient(transparent,#0a1238)}
+.strip{display:flex;flex-direction:column;will-change:transform}
+.strip div{height:66px;flex:none;display:flex;align-items:center;justify-content:center;gap:12px;font-weight:900;font-size:clamp(1rem,3.4vw,1.3rem);color:var(--c);white-space:nowrap;padding-inline:10px}
+.strip svg{width:30px;height:30px;flex:none}
+.reel.landed{animation:land .5s}
+@keyframes land{40%{transform:scale(1.07);box-shadow:0 0 70px rgba(245,201,90,.8),inset 0 0 20px rgba(0,0,0,.7)}}
+.splash .pts{font-family:var(--f-display);font-weight:900;font-size:1.3rem;color:var(--gold);opacity:0;transform:translateY(10px);transition:.4s}
+.splash .pts.show{opacity:1;transform:none}
+.splash .goldban{font-family:var(--f-display);font-weight:900;letter-spacing:.2em;color:#2a1c00;padding:8px 18px;border-radius:999px;background:linear-gradient(90deg,#b3801c,#fff3c4,#f5c95a,#b3801c);background-size:200% 100%;animation:shine 2s linear infinite;font-size:clamp(.8rem,2.6vw,1rem)}
+.splash .skip{font-size:.75rem;color:var(--muted);font-weight:700}
+
+/* ============ FINAL ============ */
+.final{text-align:center;display:flex;flex-direction:column;gap:20px;align-items:center}
+.final .crown{font-size:.8rem;letter-spacing:.3em;text-transform:uppercase;font-weight:900;color:#cfe3ff}
+.final h2{font-family:var(--f-deco);font-size:clamp(2rem,6vw,3.8rem);margin:0;line-height:1.05;text-wrap:balance;
+  background:linear-gradient(100deg,#b3801c,#fff3c4 45%,#f5c95a 60%,#b3801c);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s ease-in-out infinite}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:12px;width:100%;max-width:760px;min-height:320px}
+.step{flex:1;max-width:220px;display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
+.step .av{position:relative;width:62px;height:62px;border-radius:50%;background:var(--c);display:grid;place-items:center;font-weight:900;font-size:1.5rem;color:#0a1030;box-shadow:0 0 30px var(--c);animation:enter .6s both}
+.step .av .cr{position:absolute;top:-26px;left:50%;translate:-50% 0;width:40px}
+.step .bar{width:100%;border-radius:16px 16px 4px 4px;display:grid;place-items:start center;padding-top:12px;font-family:var(--f-deco);font-weight:900;font-size:2.4rem;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.3);
+  background:linear-gradient(180deg,var(--c),color-mix(in srgb,var(--c) 45%,#000));border:2px solid rgba(255,255,255,.35);transform-origin:bottom;animation:grow 1s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes grow{from{transform:scaleY(0)}}
+.step .who{font-weight:900;font-size:1.05rem;overflow-wrap:anywhere}
+.step .p{font-family:var(--f-display);font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums;font-size:1.25rem}
+.step .s{font-size:.8rem;color:var(--muted);font-weight:700}
+.verse{max-width:60ch;color:#dbe0f6;font-style:italic;margin:0;font-size:1.05rem}
+.verse b{font-style:normal;color:var(--gold)}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+footer{position:relative;z-index:1;margin-top:auto;text-align:center;color:var(--muted);font-size:.78rem;max-width:80ch;align-self:center}
+kbd{font-family:inherit;font-weight:800;padding:1px 6px;border-radius:5px;border:1px solid rgba(255,255,255,.25)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+</head>
+<body>
+
+
+<canvas id="bg" aria-hidden="true"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="rays" id="rays" hidden></div>
+<div class="sweep" id="sweep"></div>
+<div class="countdown" id="count" hidden></div>
+
+<!-- TELÓN DE APERTURA -->
+<div class="intro" id="intro" role="dialog" aria-label="Bienvenida">
+  <div class="curtain l"></div><div class="curtain r"></div>
+  <div class="valance"></div>
+  <div class="spot"></div>
+  <div class="card">
+    <div class="emblem"><canvas id="roseIntro" width="480" height="480"></canvas></div>
+    <div class="presents">Esta noche, en tu parroquia</div>
+    <h1 class="bigLogo">Fe en Juego</h1>
+    <button class="enterBtn" id="enterBtn">Abrir el telón</button>
+    <small>Activa el sonido para vivir el show completo</small>
+  </div>
+</div>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#f5c95a" stroke-width="1.3" opacity=".6"><path d="M16 1v5M16 26v5M1 16h5M26 16h5M5.4 5.4l3.5 3.5M23.1 23.1l3.5 3.5M26.6 5.4l-3.5 3.5M8.9 23.1l-3.5 3.5"/></g><circle cx="16" cy="16" r="8" fill="none" stroke="#f5c95a" stroke-width="1.5"/><path d="M15 10h2v4.5h4v2h-4V22h-2v-5.5h-4v-2h4z" fill="#f5c95a"/></svg>
+      FE EN JUEGO
+    </div>
+    <div class="tools">
+      <button class="tbtn" id="musicBtn" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span>Música</span></button>
+      <button class="tbtn" id="soundBtn" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>Efectos</span></button>
+      <button class="tbtn" id="fsBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Pantalla completa</span></button>
+      <button class="tbtn" id="quitBtn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Salir</span></button>
+    </div>
+  </header>
+
+  <!-- CONFIGURACIÓN -->
+  <section id="vSetup" style="display:flex;flex-direction:column;gap:22px">
+    <div class="marquee">
+      <canvas class="rose" id="roseTop" width="560" height="560" aria-hidden="true"></canvas>
+      <div class="bulbs"></div>
+      <div class="eyebrow">El gran concurso bíblico católico</div>
+      <h1 class="logo">Fe en Juego</h1>
+      <p class="tag">Pon a prueba lo que sabes de los <b>73 libros</b> de la Biblia, el Catecismo, María, los santos y la consagración <b>Totus Tuus</b>.</p>
+      <div class="stats">
+        <div class="stat"><b id="stQ">0</b><span>Preguntas</span></div>
+        <div class="stat"><b>7</b><span>Categorías</span></div>
+        <div class="stat"><b>4</b><span>Equipos máx.</span></div>
+        <div class="stat"><b>×2</b><span>Ronda de oro</span></div>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="seal">M</div>
+      <div class="txt">
+        <h3>Totus Tuus</h3>
+        <p>Consagración total a Jesús por María: el Tratado de san Luis María de Montfort en un juego. <span id="conCount"></span></p>
+      </div>
+      <button id="conPreset">Jugar solo esta categoría</button>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="sec-title"><h2>Categorías</h2><button class="linkbtn" id="allCats">Seleccionar todas</button></div>
+      <div class="cats" id="cats"></div>
+    </div>
+
+    <div class="panel">
+      <div class="field" style="gap:16px">
+        <div class="field">
+          <span class="label">Modo</span>
+          <div class="seg" id="modeSeg"><button data-v="teams">Por equipos</button><button data-v="solo">Individual</button></div>
+        </div>
+        <div class="field" id="countField">
+          <span class="label">Número de equipos</span>
+          <div class="seg" id="countSeg"><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button></div>
+        </div>
+        <div class="field">
+          <span class="label" id="namesLabel">Nombres de los equipos</span>
+          <div class="teams" id="teamInputs"></div>
+        </div>
+      </div>
+      <div class="field" style="gap:16px">
+        <div class="field">
+          <span class="label">Preguntas por equipo</span>
+          <div class="seg" id="roundSeg"><button data-v="5">5</button><button data-v="8">8</button><button data-v="12">12</button><button data-v="16">16</button><button data-v="20">20</button><button data-v="24">24</button></div>
+        </div>
+        <div class="field">
+          <span class="label">Tiempo por pregunta</span>
+          <div class="seg" id="timeSeg"><button data-v="20">20 s</button><button data-v="30">30 s</button><button data-v="45">45 s</button><button data-v="0">Sin reloj</button></div>
+        </div>
+        <div class="field">
+          <span class="label">Dificultad</span>
+          <div class="seg" id="diffSeg"><button data-v="0">Mixta</button><button data-v="1">Catequesis</button><button data-v="2">Intermedia</button><button data-v="3">Experta</button></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="startbar">
+      <button class="go" id="startBtn">¡Comenzar el juego!</button>
+      <p class="note" id="poolNote" style="text-align:center"></p>
+    </div>
+  </section>
+
+  <!-- JUEGO -->
+  <section id="vGame" hidden style="display:flex;flex-direction:column;gap:16px">
+    <div class="board" id="board"></div>
+    <div class="stage" id="stage">
+      <div class="ring" id="ring"><svg viewBox="0 0 96 96"><circle class="tr" cx="48" cy="48" r="42"/><circle class="pr" id="ringPr" cx="48" cy="48" r="42"/></svg><div class="n" id="secs"></div></div>
+      <div class="qpanel" id="qpanel">
+        <div class="goldtag" id="goldTag" hidden>★ PREGUNTA DE ORO · PUNTOS ×2 ★</div>
+        <div class="qmeta">
+          <div class="chips"><span class="pill cat-p" id="qCat"></span><span class="pill" id="qDiff"></span></div>
+          <span class="turn" id="qTurn"></span>
+        </div>
+        <h2 class="qtext" id="qText"></h2>
+        <div class="opts" id="opts"></div>
+        <div class="life" id="life">
+          <button id="l5050"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 20 20 4"/><circle cx="7" cy="7" r="3"/><circle cx="17" cy="17" r="3"/></svg>50 : 50</button>
+          <button id="lTime"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg>+15 s</button>
+          <button id="lSkip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg>Cambiar</button>
+        </div>
+        <div class="reveal" id="reveal" hidden>
+          <div class="txt">
+            <span class="verdict" id="verdict"></span>
+            <span class="ref" id="ref"></span>
+            <p class="expl" id="expl"></p>
+          </div>
+          <div class="btns" id="revealBtns"></div>
+        </div>
+      </div>
+    </div>
+    <div class="progress" id="progress"></div>
+    <div class="progtxt" id="progtxt"></div>
+  </section>
+
+  <!-- FINAL -->
+  <section id="vEnd" hidden class="final">
+    <div class="crown">Resultado final</div>
+    <h2 id="endTitle"></h2>
+    <div class="podium" id="podium"></div>
+    <div id="restList" class="row"></div>
+    <p class="verse">«Lámpara es tu palabra para mis pasos, luz en mi sendero.» <b>Sal 119,105</b></p>
+    <div class="row">
+      <button class="next" id="againBtn">Jugar otra vez</button>
+      <button class="ghost" id="setupBtn">Cambiar configuración</button>
+    </div>
+  </section>
+
+  <footer>Citas según el canon católico (46 libros del AT y 27 del NT), abreviaturas de la Biblia de la Conferencia Episcopal Española. CIC = Catecismo de la Iglesia Católica. TVD = Tratado de la verdadera devoción, de san Luis María Grignion de Montfort. Teclado: <kbd>A</kbd>–<kbd>D</kbd> o <kbd>1</kbd>–<kbd>4</kbd> para responder, <kbd>Enter</kbd> para continuar.</footer>
+</div>
+
+<div class="splash" id="splash" hidden><div class="in" id="splashIn"></div></div>
+
+<script>
+const CATS = {
+  at:"Antiguo Testamento", nt:"Nuevo Testamento", dc:"Libros deuterocanónicos",
+  cic:"Catecismo y sacramentos", mar:"María y los santos", lit:"Año litúrgico y Misa",
+  con:"Consagración a Jesús por María"
+};
+const Q = [
+ ["at",1,"¿Quién construyó el arca por orden de Dios?",["Noé","Moisés","Abrahán","Josué"],"Gn 6,13-14","Dios mandó a Noé hacer un arca de madera para salvar a su familia y a los animales del diluvio."],
+ ["at",1,"¿Cuántos días trabajó Dios en la creación antes de descansar?",["Seis","Siete","Cuatro","Cuarenta"],"Gn 1,31–2,2","Al séptimo día Dios descansó y lo bendijo."],
+ ["at",1,"¿A quién pidió Dios que ofreciera a su hijo Isaac?",["Abrahán","Jacob","Noé","David"],"Gn 22,1-2","Abrahán es nuestro padre en la fe; Dios detuvo su mano y proveyó un carnero."],
+ ["at",1,"¿Desde dónde habló Dios a Moisés en el monte Horeb?",["Desde una zarza ardiente","Desde una nube","Desde un río","Desde un pozo"],"Ex 3,2-4","La zarza ardía sin consumirse. Allí Dios reveló su nombre: «Yo soy el que soy»."],
+ ["at",1,"¿Con qué venció David al gigante Goliat?",["Una honda y una piedra","Una espada","Una lanza","Un arco"],"1 Sam 17,49","David confió en el Señor y no en las armas de Saúl."],
+ ["at",1,"¿Qué profeta pasó tres días en el vientre de un gran pez?",["Jonás","Elías","Daniel","Amós"],"Jon 2,1","Jesús usó este signo para hablar de su resurrección (Mt 12,40)."],
+ ["at",1,"¿Qué profeta fue arrojado al foso de los leones?",["Daniel","Jeremías","Ezequiel","Isaías"],"Dn 6,17-23","Dios envió a su ángel a cerrar la boca de los leones."],
+ ["at",1,"¿Qué alimento dio Dios al pueblo de Israel en el desierto?",["El maná","Higos y uvas","Pan de cebada","Leche y miel"],"Ex 16,31","El maná es figura de la Eucaristía, el verdadero pan del cielo (Jn 6,49-51)."],
+ ["at",1,"¿Qué hijo de Jacob fue vendido por sus hermanos?",["José","Benjamín","Rubén","Judá"],"Gn 37,28","Lo vendieron por veinte monedas de plata a unos mercaderes que iban a Egipto."],
+ ["at",2,"¿Qué profeta anunció: «la virgen está encinta y dará a luz un hijo… Emmanuel»?",["Isaías","Jeremías","Malaquías","Oseas"],"Is 7,14","San Mateo ve cumplida esta profecía en el nacimiento de Jesús (Mt 1,22-23)."],
+ ["at",2,"¿Quién sucedió a Moisés y guio al pueblo hasta la Tierra Prometida?",["Josué","Aarón","Caleb","Samuel"],"Jos 1,1-2","Josué hizo cruzar el Jordán al pueblo de Israel."],
+ ["at",2,"¿Qué rey pidió a Dios un corazón sabio para gobernar?",["Salomón","Saúl","David","Ezequías"],"1 Re 3,9","Dios le concedió sabiduría y además riquezas y gloria."],
+ ["at",2,"¿Quién fue llevado al cielo en un carro de fuego?",["Elías","Eliseo","Enoc","Moisés"],"2 Re 2,11","Eliseo, su discípulo, recibió una doble porción de su espíritu."],
+ ["at",2,"¿Cuántos hijos tuvo Jacob, padres de las tribus de Israel?",["Doce","Diez","Siete","Trece"],"Gn 35,22-26","Las doce tribus de Israel prefiguran a los doce apóstoles."],
+ ["at",2,"¿Cómo se llamaba la esposa de Abrahán, madre de Isaac?",["Sara","Rebeca","Raquel","Lía"],"Gn 21,1-3","Sara concibió en su vejez, porque para Dios nada es imposible."],
+ ["at",3,"¿Qué mujer moabita fue bisabuela del rey David?",["Rut","Noemí","Débora","Ester"],"Rut 4,17","Rut aparece también en la genealogía de Jesús (Mt 1,5)."],
+ ["at",3,"¿Qué rey y sacerdote ofreció pan y vino a Abrahán?",["Melquisedec","Jetró","Abimélec","Aarón"],"Gn 14,18","La Iglesia lo menciona en el Canon Romano como figura de la Eucaristía."],
+ ["at",3,"¿Qué juez de Israel perdió su fuerza cuando le cortaron el cabello?",["Sansón","Gedeón","Jefté","Otniel"],"Jue 16,19","Sansón era nazareo desde el seno de su madre."],
+
+ ["nt",1,"¿En qué ciudad nació Jesús?",["Belén","Nazaret","Jerusalén","Cafarnaún"],"Lc 2,4-7","Así se cumplió la profecía de Miqueas (Miq 5,1)."],
+ ["nt",1,"¿Cuál fue el primer milagro público de Jesús?",["Convertir el agua en vino en Caná","Multiplicar los panes","Caminar sobre el agua","Curar a un ciego"],"Jn 2,1-11","Fue por intercesión de María, su Madre."],
+ ["nt",1,"¿Quién bautizó a Jesús en el río Jordán?",["Juan el Bautista","Pedro","Juan el apóstol","Andrés"],"Mt 3,13-17","El Espíritu bajó como paloma y se oyó la voz del Padre."],
+ ["nt",1,"¿A quién dijo Jesús: «Tú eres Pedro, y sobre esta piedra edificaré mi Iglesia»?",["Simón","Andrés","Juan","Santiago"],"Mt 16,18","Fundamento bíblico del primado de Pedro y de sus sucesores, los Papas."],
+ ["nt",1,"¿Cuántas veces negó Pedro a Jesús?",["Tres","Una","Dos","Siete"],"Lc 22,61","Después Jesús le preguntó tres veces «¿me amas?» (Jn 21,15-17)."],
+ ["nt",1,"¿Qué apóstol no creyó en la resurrección hasta ver las llagas de Jesús?",["Tomás","Felipe","Bartolomé","Mateo"],"Jn 20,24-28","Tomás confesó: «¡Señor mío y Dios mío!»."],
+ ["nt",1,"¿Qué sucedió el día de Pentecostés?",["Vino el Espíritu Santo sobre los apóstoles","Jesús subió al cielo","Jesús entró en Jerusalén","Nació Juan el Bautista"],"Hch 2,1-4","Pentecostés es considerado el nacimiento de la Iglesia."],
+ ["nt",1,"¿Qué oración enseñó Jesús a sus discípulos?",["El Padrenuestro","El Ave María","El Gloria","El Credo"],"Mt 6,9-13","El Catecismo la llama «resumen de todo el Evangelio» (CIC 2761)."],
+ ["nt",1,"¿A qué amigo resucitó Jesús en Betania?",["Lázaro","Zaqueo","Nicodemo","Bartimeo"],"Jn 11,43-44","Jesús dijo: «Yo soy la resurrección y la vida»."],
+ ["nt",1,"¿Qué parábola cuenta la historia de un hijo que malgastó su herencia y volvió a casa?",["El hijo pródigo","El buen samaritano","Los talentos","El sembrador"],"Lc 15,11-32","Muestra la misericordia del Padre, que celebramos en el sacramento de la Reconciliación."],
+ ["nt",2,"¿Con cuántos panes y peces alimentó Jesús a cinco mil hombres?",["Cinco panes y dos peces","Siete panes y tres peces","Dos panes y cinco peces","Doce panes y un pez"],"Mt 14,17-21","Sobraron doce canastos llenos."],
+ ["nt",2,"¿Qué publicano se subió a un sicómoro para ver a Jesús?",["Zaqueo","Mateo","Nicodemo","Simón"],"Lc 19,1-4","Jesús le dijo: «Hoy ha sido la salvación de esta casa»."],
+ ["nt",2,"¿Quién fue el primer mártir de la Iglesia?",["Esteban","Santiago","Pedro","Pablo"],"Hch 7,59-60","Murió apedreado perdonando a sus verdugos."],
+ ["nt",2,"¿Quiénes aparecieron junto a Jesús en la Transfiguración?",["Moisés y Elías","Abrahán e Isaac","David y Salomón","Isaías y Jeremías"],"Mt 17,3","Representan la Ley y los Profetas."],
+ ["nt",2,"¿Qué nombre tenía san Pablo antes de su conversión?",["Saulo","Simón","Silas","Bernabé"],"Hch 9,1-4","Se convirtió camino de Damasco."],
+ ["nt",2,"¿Quién ayudó a Jesús a llevar la cruz?",["Simón de Cirene","José de Arimatea","Nicodemo","Juan"],"Lc 23,26","Lo recordamos en la quinta estación del Vía Crucis."],
+ ["nt",3,"¿Quién fue elegido para ocupar el lugar de Judas entre los Doce?",["Matías","Bernabé","Esteban","Timoteo"],"Hch 1,26","Fue elegido por sorteo después de orar."],
+ ["nt",3,"¿En qué isla recibió san Juan las visiones del Apocalipsis?",["Patmos","Malta","Chipre","Creta"],"Ap 1,9","Estaba allí desterrado por la palabra de Dios."],
+ ["nt",3,"¿Qué discípula fue resucitada por Pedro en Jope?",["Tabita","Lidia","Priscila","Febe"],"Hch 9,36-41","En griego su nombre es Dorcas."],
+
+ ["dc",1,"¿Cuántos libros tiene la Biblia católica?",["73","66","72","81"],"CIC 120","46 del Antiguo Testamento y 27 del Nuevo Testamento."],
+ ["dc",2,"¿Cuántos libros tiene el Antiguo Testamento en la Biblia católica?",["46","39","44","50"],"CIC 120","Incluye Tobías, Judit, 1 y 2 Macabeos, Sabiduría, Eclesiástico y Baruc."],
+ ["dc",2,"¿Qué arcángel acompañó a Tobías en su viaje?",["Rafael","Gabriel","Miguel","Uriel"],"Tob 5,4; 12,15","«Yo soy Rafael, uno de los siete ángeles que están ante la gloria del Señor»."],
+ ["dc",2,"¿Qué viuda valiente salvó a su pueblo venciendo a Holofernes?",["Judit","Ester","Débora","Ana"],"Jdt 13,8","Su libro forma parte del canon católico del Antiguo Testamento."],
+ ["dc",2,"¿Cuántos hermanos fueron martirizados junto a su madre en 2 Macabeos?",["Siete","Tres","Doce","Cinco"],"2 Mac 7,1-41","La madre los animó a ser fieles con la esperanza de la resurrección."],
+ ["dc",2,"¿Contra qué rey se levantaron los Macabeos?",["Antíoco IV Epífanes","Nabucodonosor","Ciro de Persia","Herodes el Grande"],"1 Mac 1,10; 2,1-28","Matatías y sus hijos defendieron la fe y el Templo."],
+ ["dc",2,"¿Cómo se llama el padre de Tobías?",["Tobit","Ragüel","Azarías","Ananías"],"Tob 1,1-3","Tobit era un hombre justo que daba sepultura a los muertos."],
+ ["dc",3,"¿Qué libro bíblico sustenta la oración por los difuntos?",["2 Macabeos","Eclesiastés","Proverbios","Rut"],"2 Mac 12,43-46","Judas Macabeo ofreció un sacrificio por los muertos para que fueran liberados del pecado (CIC 1032)."],
+ ["dc",3,"¿Qué mujer, acusada falsamente por dos ancianos, fue salvada por el joven Daniel?",["Susana","Sara","Judit","Ana"],"Dn 13,1-64","Este capítulo de Daniel forma parte del texto católico del libro."],
+ ["dc",3,"¿Con qué otro nombre se conoce el libro del Eclesiástico?",["Sirácida (Ben Sirá)","Qohélet","Cantar de los Cantares","Lamentaciones"],"Eclo, prólogo","Lo escribió Jesús, hijo de Sirá; la Iglesia lo usaba en la catequesis, de ahí su nombre."],
+ ["dc",3,"¿De qué profeta fue secretario Baruc?",["Jeremías","Isaías","Ezequiel","Elías"],"Bar 1,1; Jr 36,4","El libro de Baruc pertenece al canon católico."],
+ ["dc",3,"¿En qué ciudad sitió Holofernes al pueblo de Judit?",["Betulia","Jericó","Nínive","Samaría"],"Jdt 7,1","Judit salió de Betulia confiando solo en Dios."],
+ ["dc",3,"¿Qué libro afirma: «Dios creó al hombre para la incorrupción»?",["Sabiduría","Job","Proverbios","Eclesiastés"],"Sab 2,23","El libro de la Sabiduría es uno de los deuterocanónicos."],
+ ["dc",3,"¿Dónde está el cántico «Criaturas todas del Señor, bendecid al Señor» de los tres jóvenes en el horno?",["En el libro de Daniel","En los Salmos","En el Éxodo","En Isaías"],"Dn 3,52-90","La Iglesia lo reza en Laudes los domingos y fiestas."],
+
+ ["cic",1,"¿Cuántos sacramentos instituyó Cristo?",["Siete","Cinco","Tres","Doce"],"CIC 1113","Bautismo, Confirmación, Eucaristía, Penitencia, Unción de los enfermos, Orden y Matrimonio."],
+ ["cic",1,"¿Cuáles son los sacramentos de la iniciación cristiana?",["Bautismo, Confirmación y Eucaristía","Bautismo, Penitencia y Matrimonio","Eucaristía, Orden y Unción","Confirmación, Matrimonio y Orden"],"CIC 1212","Ponen los fundamentos de toda la vida cristiana."],
+ ["cic",1,"¿Qué sacramento es la puerta de los demás sacramentos?",["El Bautismo","La Eucaristía","La Confirmación","La Penitencia"],"CIC 1213","Por el Bautismo somos liberados del pecado y renacemos como hijos de Dios."],
+ ["cic",1,"¿Qué sacramento perdona los pecados cometidos después del Bautismo?",["La Penitencia o Reconciliación","La Confirmación","El Orden","El Matrimonio"],"Jn 20,22-23; CIC 1422","Jesús dio a los apóstoles el poder de perdonar los pecados."],
+ ["cic",1,"¿Cuántas personas hay en la Santísima Trinidad?",["Tres: Padre, Hijo y Espíritu Santo","Una sola persona","Dos: Padre e Hijo","Cuatro"],"Mt 28,19; CIC 253","Un solo Dios en tres Personas distintas."],
+ ["cic",1,"¿Qué sacramento se administra a los enfermos graves?",["La Unción de los enfermos","La Confirmación","El Bautismo","El Orden"],"Sant 5,14-15; CIC 1511","Da fuerza, paz y ánimo para vivir la enfermedad unidos a Cristo."],
+ ["cic",1,"¿Cuántos son los pecados capitales?",["Siete","Diez","Cinco","Tres"],"CIC 1866","Soberbia, avaricia, envidia, ira, lujuria, gula y pereza."],
+ ["cic",2,"¿Cómo se llama el cambio del pan y el vino en el Cuerpo y la Sangre de Cristo?",["Transubstanciación","Consagración simbólica","Bendición","Encarnación"],"CIC 1376","Cristo está presente verdadera, real y sustancialmente en la Eucaristía."],
+ ["cic",2,"¿Cuántos son los dones del Espíritu Santo?",["Siete","Doce","Tres","Nueve"],"Is 11,2; CIC 1831","Sabiduría, inteligencia, consejo, fortaleza, ciencia, piedad y temor de Dios."],
+ ["cic",2,"¿Cuáles son las virtudes teologales?",["Fe, esperanza y caridad","Prudencia, justicia y fortaleza","Humildad, paciencia y obediencia","Pobreza, castidad y obediencia"],"1 Cor 13,13; CIC 1813","Tienen como origen, motivo y objeto a Dios mismo."],
+ ["cic",2,"¿Cuántos son los mandamientos de la Iglesia?",["Cinco","Diez","Siete","Tres"],"CIC 2041-2043","Entre ellos: oír Misa entera los domingos y fiestas de precepto."],
+ ["cic",2,"¿Cuáles son las fuentes de la Revelación divina?",["La Sagrada Escritura y la Sagrada Tradición","Solo la Biblia","Solo el Catecismo","Las visiones privadas"],"CIC 80-82","Ambas brotan de la misma fuente divina; el Magisterio las interpreta auténticamente."],
+ ["cic",2,"¿Qué es el Magisterio de la Iglesia?",["El oficio de enseñar del Papa y los obispos en comunión con él","Un libro de oraciones","El conjunto de los sacerdotes","El calendario litúrgico"],"CIC 85","Está al servicio de la Palabra de Dios, no por encima de ella."],
+ ["cic",2,"¿Cuántas son en total las obras de misericordia?",["Catorce","Diez","Siete","Doce"],"CIC 2447","Siete corporales y siete espirituales."],
+ ["cic",3,"¿Qué tres sacramentos imprimen carácter y no se pueden repetir?",["Bautismo, Confirmación y Orden","Bautismo, Eucaristía y Matrimonio","Confirmación, Penitencia y Unción","Orden, Matrimonio y Eucaristía"],"CIC 1121","Imprimen un sello espiritual indeleble."],
+ ["cic",3,"En el rito latino, ¿quién es el ministro originario de la Confirmación?",["El obispo","El diácono","El catequista","Cualquier laico"],"CIC 1312-1313","El obispo puede delegar en presbíteros por motivos graves."],
+ ["cic",3,"¿Cuáles son los tres grados del sacramento del Orden?",["Episcopado, presbiterado y diaconado","Papa, cardenal y obispo","Obispo, párroco y monaguillo","Abad, prior y monje"],"CIC 1536; 1554","El Orden es el sacramento del ministerio apostólico."],
+
+ ["mar",1,"¿Qué ángel anunció a María que sería la Madre del Salvador?",["Gabriel","Rafael","Miguel","Uriel"],"Lc 1,26-31","De su saludo nace la primera parte del Ave María."],
+ ["mar",1,"¿A qué pariente visitó María después de la Anunciación?",["Isabel","Ana","Marta","Salomé"],"Lc 1,39-40","Isabel exclamó: «¡Bendita tú entre las mujeres!»."],
+ ["mar",1,"¿A quién se apareció la Virgen de Guadalupe en 1531?",["San Juan Diego","San Martín de Porres","San Francisco","San Pedro Claver"],"Tepeyac, México","Su imagen quedó estampada en la tilma de Juan Diego."],
+ ["mar",1,"¿Dónde se apareció la Virgen a tres pastorcitos en 1917?",["Fátima","Lourdes","Guadalupe","Loreto"],"Fátima, Portugal","Lucía, Francisco y Jacinta. Francisco y Jacinta fueron canonizados en 2017."],
+ ["mar",1,"¿Quién fue el primer Papa?",["San Pedro","San Pablo","San Lino","San Clemente"],"Mt 16,18-19","Jesús le confió las llaves del Reino de los Cielos."],
+ ["mar",1,"¿Qué santo de Asís recibió los estigmas y fundó a los franciscanos?",["San Francisco","Santo Domingo","San Benito","San Ignacio"],"Monte Alverna, 1224","Su Cántico de las criaturas es uno de los primeros poemas en italiano."],
+ ["mar",2,"¿Qué dogma afirma que María fue preservada del pecado original desde su concepción?",["La Inmaculada Concepción","La Asunción","La Maternidad divina","La Virginidad perpetua"],"CIC 491","Lo proclamó el beato Pío IX en 1854. Se celebra el 8 de diciembre."],
+ ["mar",2,"¿Qué título de María proclamó el Concilio de Éfeso en el año 431?",["Madre de Dios (Theotokos)","Reina del Cielo","Madre de la Iglesia","Estrella del mar"],"CIC 495","Porque el Hijo que concibió es verdaderamente Dios."],
+ ["mar",2,"¿Qué dijo María a los sirvientes en las bodas de Caná?",["«Haced lo que él os diga»","«No tienen vino»… y se fue","«Llenad las tinajas de agua»","«Esperad a mañana»"],"Jn 2,5","Son las últimas palabras de María recogidas en los Evangelios."],
+ ["mar",2,"¿Cómo se llama el cántico de alabanza de María?",["Magníficat","Benedictus","Nunc dimittis","Te Deum"],"Lc 1,46-55","«Proclama mi alma la grandeza del Señor». Se reza cada tarde en Vísperas."],
+ ["mar",2,"¿Qué Papa añadió los misterios luminosos al Rosario?",["San Juan Pablo II","Benedicto XVI","San Pío X","San Juan XXIII"],"Rosarium Virginis Mariae, 2002","Con ellos el Rosario tiene 20 misterios."],
+ ["mar",2,"¿Qué santo tradujo la Biblia al latín en la versión llamada Vulgata?",["San Jerónimo","San Agustín","San Ambrosio","San Gregorio Magno"],"Siglo IV","Dijo: «Ignorar las Escrituras es ignorar a Cristo» (CIC 133)."],
+ ["mar",2,"¿Qué santa enseñó el «caminito» de la infancia espiritual?",["Santa Teresa de Lisieux","Santa Teresa de Ávila","Santa Clara","Santa Faustina"],"Historia de un alma","Es doctora de la Iglesia y patrona de las misiones."],
+ ["mar",2,"¿Qué santo escribió las «Confesiones»?",["San Agustín","Santo Tomás de Aquino","San Juan de la Cruz","San Bernardo"],"Hacia el año 400","«Nos hiciste, Señor, para ti, y nuestro corazón está inquieto hasta que descanse en ti»."],
+ ["mar",3,"¿Qué Papa proclamó el dogma de la Asunción de María en 1950?",["Pío XII","Pío IX","Juan XXIII","León XIII"],"CIC 966","Constitución Munificentissimus Deus. Se celebra el 15 de agosto."],
+ ["mar",3,"¿Quién fue declarado patrono de la Iglesia universal en 1870?",["San José","San Pedro","San Miguel Arcángel","San Juan Bautista"],"Pío IX, Quemadmodum Deus","San José es custodio del Redentor y de su Cuerpo, la Iglesia."],
+ ["mar",3,"¿Qué orden reformó santa Teresa de Jesús (de Ávila)?",["El Carmelo","Las clarisas","Las benedictinas","Las dominicas"],"Siglo XVI","Fue la primera mujer declarada doctora de la Iglesia, en 1970."],
+
+ ["lit",1,"¿Con qué tiempo litúrgico comienza el año de la Iglesia?",["Adviento","Cuaresma","Navidad","Pascua"],"CIC 524","Cuatro semanas de preparación para la venida del Señor."],
+ ["lit",1,"¿Qué día comienza la Cuaresma?",["Miércoles de Ceniza","Domingo de Ramos","Jueves Santo","Primer domingo de Adviento"],"Jl 2,12-13","«Convertíos a mí de todo corazón»."],
+ ["lit",1,"¿Cuántos días dura la Cuaresma?",["Cuarenta","Cincuenta","Treinta","Siete"],"Mt 4,2","Recuerda los cuarenta días de Jesús en el desierto."],
+ ["lit",1,"¿De qué color es el vestido litúrgico en el Tiempo Ordinario?",["Verde","Morado","Blanco","Rojo"],"Ordenación General del Misal Romano 346","El verde expresa esperanza."],
+ ["lit",1,"¿Qué recuerda el Domingo de Ramos?",["La entrada de Jesús en Jerusalén","La Última Cena","La Ascensión","El Bautismo de Jesús"],"Mt 21,1-11","El pueblo gritaba: «¡Hosanna al Hijo de David!»."],
+ ["lit",1,"¿Cuál es la fiesta más importante del año litúrgico?",["La Pascua de Resurrección","La Navidad","Pentecostés","Todos los Santos"],"CIC 1169","Es «la fiesta de las fiestas, la solemnidad de las solemnidades»."],
+ ["lit",2,"¿Cuántos días después de Pascua se celebra Pentecostés?",["Cincuenta","Cuarenta","Treinta","Siete"],"Hch 2,1","Pentecostés significa «quincuagésimo» día."],
+ ["lit",2,"¿Qué instituyó Jesús el Jueves Santo?",["La Eucaristía y el sacerdocio","El Bautismo","La Confirmación","El Matrimonio"],"Lc 22,19-20; CIC 1337","«Haced esto en memoria mía»."],
+ ["lit",2,"¿Qué solemnidad se celebra 40 días después de la Resurrección?",["La Ascensión del Señor","Pentecostés","Corpus Christi","La Santísima Trinidad"],"Hch 1,3.9","En muchos países se traslada al domingo siguiente."],
+ ["lit",2,"¿Quién dijo por primera vez «Este es el Cordero de Dios, que quita el pecado del mundo»?",["Juan el Bautista","Pedro","Isaías","El centurión"],"Jn 1,29","El sacerdote lo repite antes de la Comunión."],
+ ["lit",2,"¿De quién son las palabras «Señor, no soy digno de que entres bajo mi techo»?",["Del centurión romano","De Zaqueo","De Pedro","De la samaritana"],"Mt 8,8","Las decimos en cada Misa antes de comulgar."],
+ ["lit",2,"¿Quiénes cantaron por primera vez «Gloria a Dios en el cielo»?",["Los ángeles en Belén","Los apóstoles","Los pastores","Los Reyes Magos"],"Lc 2,14","Con ese canto comienza el Gloria de la Misa."],
+ ["lit",3,"¿Qué se celebra en la Epifanía del Señor?",["La manifestación de Jesús a los Magos","La Presentación en el Templo","La Anunciación","El Bautismo de Jesús"],"Mt 2,1-12","Jesús se manifiesta como Salvador de todos los pueblos."],
+ ["lit",3,"¿Qué color litúrgico se usa en Pentecostés y en las fiestas de los mártires?",["Rojo","Blanco","Verde","Morado"],"Ordenación General del Misal Romano 346","El rojo recuerda el fuego del Espíritu y la sangre de los mártires."],
+ ["lit",3,"¿Cómo se llama la celebración de la noche del Sábado Santo?",["Vigilia Pascual","Laudes","Completas","Misa crismal"],"CIC 1217","«Madre de todas las santas vigilias». En ella se bendice el fuego y el agua bautismal."],
+
+ /* Consagración total a Jesús por María: TVD = Tratado de la verdadera devoción a la Santísima Virgen */
+ ["con",1,"¿Quién escribió el «Tratado de la verdadera devoción a la Santísima Virgen»?",["San Luis María Grignion de Montfort","San Alfonso María de Ligorio","San Bernardo de Claraval","San Maximiliano Kolbe"],"TVD, hacia 1712","Sacerdote y misionero francés (1673-1716), gran apóstol de la consagración a Jesús por María."],
+ ["con",1,"¿Qué significa la expresión latina «Totus Tuus»?",["Todo tuyo","Toda la verdad","Todos juntos","Tú eres santo"],"TVD 233; lema de san Juan Pablo II","Viene de la fórmula «Totus tuus ego sum, et omnia mea tua sunt»: soy todo tuyo, y todo lo mío es tuyo, María."],
+ ["con",1,"¿Qué Papa tomó «Totus Tuus» como lema de su pontificado?",["San Juan Pablo II","Benedicto XVI","Pío XII","Francisco"],"Don y misterio, 1996","Contó que leyó el Tratado de Montfort siendo obrero en una fábrica, y que marcó su vida."],
+ ["con",1,"Según san Luis de Montfort, ¿a quién nos consagramos en último término?",["A Jesucristo, por medio de María","Solo a la Virgen María","A san Luis de Montfort","A la parroquia"],"TVD 120-121","La consagración es a Jesús por María. María nunca se queda con nada para sí: todo lo lleva a su Hijo."],
+ ["con",1,"¿Cuántos días dura la preparación clásica para la consagración según Montfort?",["33 días","40 días","7 días","100 días"],"TVD 227-233","Doce días preliminares y tres semanas de preparación. El número evoca los 33 años de la vida de Jesús."],
+ ["con",1,"¿Con qué frase comienza el Tratado de la verdadera devoción?",["«Por María vino Jesús al mundo y por María debe reinar en el mundo»","«Dios te salve, María, llena eres de gracia»","«Proclama mi alma la grandeza del Señor»","«Bajo tu amparo nos acogemos»"],"TVD 1","Es la idea central de toda la obra."],
+ ["con",2,"Según Montfort, la consagración total es una renovación perfecta de…",["Las promesas del Bautismo","Los votos religiosos","La Primera Comunión","El sacramento del Matrimonio"],"TVD 120; 126","Renovamos la renuncia a Satanás y la entrega a Jesucristo, ahora por manos de María."],
+ ["con",2,"¿Qué entregamos a María en la consagración total?",["Cuerpo, alma, bienes exteriores e interiores, y el valor de nuestras buenas obras","Solo nuestras oraciones","Solo nuestros bienes materiales","Solo los pecados"],"TVD 121","Incluye el mérito de las buenas obras pasadas, presentes y futuras, para que ella disponga según la gloria de Dios."],
+ ["con",2,"¿Cómo llama Montfort a esta entrega total, libre y amorosa?",["Santa esclavitud de amor","Contrato espiritual","Voto de pobreza","Promesa temporal"],"TVD 68-77","No es una esclavitud forzada sino de amor, que da la verdadera libertad de los hijos de Dios."],
+ ["con",2,"¿A qué se dedican los primeros 12 días de la preparación?",["A vaciarse del espíritu del mundo","A conocer a Jesucristo","A conocer a María","A peregrinar a un santuario"],"TVD 227","El espíritu del mundo es contrario al espíritu de Jesucristo."],
+ ["con",2,"En las tres semanas siguientes se pide conocer, en este orden:",["A uno mismo, a María y a Jesucristo","A los santos, a los ángeles y a Dios","A Jesucristo, a la Iglesia y al Papa","Al prójimo, a María y a la Trinidad"],"TVD 228-231","Conocimiento de sí mismo (humildad), de la Santísima Virgen y de Jesucristo."],
+ ["con",2,"Montfort dice que María es el camino hacia Jesús más…",["Fácil, corto, perfecto y seguro","Largo, difícil y exigente","Antiguo y olvidado","Reservado a sacerdotes"],"TVD 152-168","Por eso: «A Jesús por María»."],
+ ["con",2,"Según Montfort, toda la vida del consagrado se resume en hacer todo…",["Por María, con María, en María y para María","Rápido, bien y en silencio","Solo los domingos","Por obligación"],"TVD 257-265","Para hacerlo todo más perfectamente por Jesucristo, con Jesucristo, en Jesucristo y para Jesucristo."],
+ ["con",2,"¿Qué características tiene la verdadera devoción a María según Montfort?",["Interior, tierna, santa, constante y desinteresada","Ruidosa, rápida y ocasional","Solo exterior y sentimental","Interesada y temporal"],"TVD 105-110","Nace del corazón y lleva a imitar las virtudes de María."],
+ ["con",2,"¿Qué movimiento mariano, nacido en Colombia en 1999, prepara a los fieles para la consagración según Montfort?",["Lazos de Amor Mariano","Legión de María","Schoenstatt","Equipos de Nuestra Señora"],"Asociación privada de fieles","Lazos de Amor Mariano acompaña grupos de preparación para la consagración total a Jesús por María."],
+ ["con",3,"¿Cuántas clases de falsos devotos de María describe Montfort?",["Siete","Tres","Cinco","Doce"],"TVD 92-104","Críticos, escrupulosos, exteriores, presuntuosos, inconstantes, hipócritas e interesados."],
+ ["con",3,"¿Qué pareja del Génesis usa Montfort como figura de María y de sus verdaderos devotos?",["Rebeca y Jacob","Sara e Isaac","Raquel y José","Eva y Abel"],"Gn 27; TVD 183-212","Como Rebeca preparó a Jacob para recibir la bendición de su padre, María nos prepara para presentarnos ante Dios."],
+ ["con",3,"¿Qué himnos y oraciones propone Montfort para rezar durante la preparación?",["Veni Creator, Ave Maris Stella, Magníficat y letanías","Te Deum y Vía Crucis","Ángelus y Regina Coeli únicamente","Salmos penitenciales"],"TVD 228-229","También recomienda el Santo Rosario."],
+ ["con",3,"¿Qué signo exterior recomienda Montfort a los consagrados?",["Llevar una pequeña cadena","Vestir de blanco","Raparse la cabeza","Llevar un anillo de oro"],"TVD 236-242","Recuerda la esclavitud de amor y que hemos sido liberados de las cadenas del pecado."],
+ ["con",3,"¿Qué profetizó Montfort sobre el manuscrito de su Tratado?",["Que quedaría escondido y sería atacado por el demonio","Que sería quemado en Roma","Que solo lo leerían los obispos","Que lo escribiría un ángel"],"TVD 114","El manuscrito estuvo oculto más de un siglo y fue encontrado en 1842."],
+ ["con",3,"¿Con qué imagen describe Montfort a María, en quien somos formados en Cristo?",["El molde de Dios","La llave del mar","El faro del puerto","El pozo de Jacob"],"TVD 218-221; El secreto de María 16-17","Quien se arroja en este molde queda formado en Jesucristo, y Jesucristo en él."],
+ ["con",3,"¿Qué Papa canonizó a san Luis María Grignion de Montfort en 1947?",["Pío XII","Pío XI","Juan XXIII","León XIII"],"20 de julio de 1947","Su fiesta se celebra el 28 de abril."],
+ ["con",3,"¿Qué apóstoles anuncia Montfort que María formará al final de los tiempos?",["Los apóstoles de los últimos tiempos","Los caballeros del templo","Los mensajeros del alba","Los guardianes del arca"],"TVD 58","Serán verdaderos discípulos de Jesucristo, formados por María."],
+ ["con",1,"¿En qué país nació san Luis María Grignion de Montfort?",["Francia","España","Italia","Polonia"],"Montfort-sur-Meu, Bretaña, 1673","Fue misionero popular en el oeste de Francia."],
+ ["con",1,"Según el Tratado, ¿por medio de quién quiso Dios Padre dar a su Hijo al mundo?",["Por medio de María","Por medio de los profetas","Por medio de los ángeles","Por medio de los reyes"],"TVD 16","Dios quiso comenzar y consumar la obra de la salvación por María."],
+ ["con",2,"¿Qué recomienda Montfort hacer el día de la consagración, al terminar la preparación?",["Confesarse, comulgar y rezar la fórmula de consagración","Ayunar tres días sin hablar","Peregrinar a Roma","Recibir la Confirmación de nuevo"],"TVD 231-232","Se recomienda firmar la fórmula de consagración ese mismo día."],
+ ["con",2,"¿Qué hace María con las buenas obras que le entregamos?",["Las purifica, las embellece y las presenta a Jesús","Las guarda para ella","Las devuelve sin cambios","Las cambia por milagros"],"TVD 146-149","Montfort usa la imagen de un campesino que ofrece una manzana al rey por medio de la reina."],
+ ["con",2,"¿Qué obra breve escribió Montfort resumiendo la misma devoción?",["El secreto de María","Historia de un alma","Las moradas","Imitación de Cristo"],"El secreto de María","Es una síntesis de la consagración, escrita en forma de carta."],
+ ["con",2,"¿Qué libro escribió Montfort sobre el Rosario?",["El secreto admirable del Santísimo Rosario","El Rosario de Fátima","Las glorias de María","Diario de la misericordia"],"El secreto admirable del Santísimo Rosario","Montfort fue un gran predicador del Rosario."],
+ ["con",2,"¿Qué letra aparece junto a la cruz en el escudo de san Juan Pablo II, cuyo lema era Totus Tuus?",["La letra M, por María","La letra J, por Jesús","La letra P, por Pedro","La letra A, por Amor"],"Escudo pontificio, 1978","Expresa la presencia de María al pie de la cruz (Jn 19,25-27)."],
+ ["con",2,"¿Qué palabras de Jesús en la cruz fundamentan nuestra entrega filial a María?",["«Ahí tienes a tu madre»","«Todo está cumplido»","«Tengo sed»","«Padre, perdónalos»"],"Jn 19,27","«Y desde aquella hora, el discípulo la recibió en su casa»."],
+ ["con",3,"¿Qué misterio recomienda Montfort honrar especialmente a los consagrados?",["La Encarnación del Verbo en María","La Asunción","Las bodas de Caná","La Presentación de María"],"TVD 243-248","Se celebra el 25 de marzo, solemnidad de la Anunciación."],
+ ["con",3,"¿Cuántas virtudes principales de María enumera Montfort para imitar?",["Diez","Siete","Doce","Tres"],"TVD 108","Entre ellas: humildad profunda, fe viva, obediencia ciega, oración continua y caridad ardiente."],
+ ["con",3,"¿Cada cuánto recomienda Montfort renovar la consagración?",["Cada año, en la misma fecha, con los mismos ejercicios","Solo una vez en la vida","Cada día con un nuevo ayuno","Cada diez años"],"TVD 233","También aconseja renovarla cada día con una breve oración."],
+ ["con",3,"¿Qué congregaciones fundó san Luis de Montfort?",["La Compañía de María y las Hijas de la Sabiduría","Los jesuitas y las clarisas","Los salesianos y las carmelitas","Los franciscanos y las dominicas"],"Siglo XVIII","Hoy se conocen como misioneros montfortianos e Hijas de la Sabiduría."],
+ ["con",3,"¿Qué otra obra de Montfort trata del amor a Jesucristo, la Sabiduría encarnada?",["El amor de la Sabiduría eterna","Subida al monte Carmelo","Camino de perfección","Ejercicios espirituales"],"El amor de la Sabiduría eterna","Para Montfort, la meta de todo es Jesucristo, la Sabiduría eterna."],
+ ["con",3,"¿En qué año murió san Luis María Grignion de Montfort?",["1716","1647","1789","1858"],"Saint-Laurent-sur-Sèvre, 28 de abril de 1716","Murió a los 43 años durante una misión."]
+];
+
+/* ---------- Apariencia por categoría ---------- */
+const CAT_STYLE = {
+  at:{c:"#f2a65a", i:'<path d="M5 20V8a3.5 3.5 0 0 1 7 0v12zM12 20V8a3.5 3.5 0 0 1 7 0v12z"/><path d="M7.5 11h2M7.5 14h2M14.5 11h2M14.5 14h2"/>'},
+  nt:{c:"#f5c95a", i:'<path d="M12 3v18M7 8h10"/><path d="M4 21h16"/>'},
+  dc:{c:"#5fd3b6", i:'<path d="M4 5a2 2 0 0 1 2-2h11v16H6a2 2 0 0 0-2 2z"/><path d="M4 21a2 2 0 0 1 2-2h13V3"/><path d="M10 7v6M8 9h4"/>'},
+  cic:{c:"#ef6b7f", i:'<path d="M7 3h10l-1 6a4 4 0 0 1-8 0z"/><path d="M12 13v6M8 21h8"/>'},
+  mar:{c:"#58a6ff", i:'<path d="M12 3l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.4 7.2 17.9l.9-5.4L4.2 8.7l5.4-.8z"/>'},
+  lit:{c:"#b98cff", i:'<path d="M12 3c1.5 2 2 3 0 5-2-2-1.5-3 0-5z"/><path d="M9 10h6v11H9z"/><path d="M6 21h12"/>'},
+  con:{c:"#9fd0ff", i:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M9.5 9.5v4l1.25-2 1.25 2 1.25-2 1.25 2v-4"/>'}
+};
+const icon = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${CAT_STYLE[k].i}</svg>`;
+
+/* ---------- Estado ---------- */
+const COLORS = ["#ff6b6b","#4f9dff","#3ddc97","#c08bff"];
+const DEF_NAMES = ["Equipo Pedro","Equipo Pablo","Equipo Juan","Equipo Santiago"];
+const DIFF_NAME = ["","Catequesis","Intermedia","Experta"];
+const DIFF_PTS = [0,100,200,300];
+const cfg = {mode:"teams", count:2, rounds:8, time:30, diff:0, cats:Object.keys(CATS), names:[...DEF_NAMES], solo:"Jugador"};
+let G = null, tick = null, sound = true, music = true, qToken = 0;
+const $ = s => document.querySelector(s);
+const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];} return a; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const initial = s => (s.trim().replace(/^equipo\s+/i,"")[0]||"?").toUpperCase();
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+try { const s = JSON.parse(localStorage.getItem("feEnJuegoCfg2")||"null"); if (s) Object.assign(cfg, s); } catch(e){}
+cfg.cats = cfg.cats.filter(k => k in CATS); if (!cfg.cats.length) cfg.cats = Object.keys(CATS);
+const saveCfg = () => { try { localStorage.setItem("feEnJuegoCfg2", JSON.stringify(cfg)); } catch(e){} };
+
+/* ---------- Rosetón de vitral (dibujado una vez, luego gira con CSS) ---------- */
+function drawRose(cv){
+  const s = cv.width, c = cv.getContext("2d"), R = s/2;
+  c.save(); c.translate(R,R);
+  const lead = "#0a0f2a"; c.strokeStyle = lead; c.lineWidth = s/200; c.lineJoin = "round";
+  const ring = (r0,r1,n,off,cols) => { for (let i=0;i<n;i++){ const a0=i/n*2*Math.PI+off, a1=(i+1)/n*2*Math.PI+off;
+    c.beginPath(); c.arc(0,0,r1,a0,a1); c.arc(0,0,r0,a1,a0,true); c.closePath(); c.fillStyle = cols[i%cols.length]; c.fill(); c.stroke(); } };
+  ring(R*.88,R*.98,48,0,["#1f4fd1","#f5c95a","#c2203a","#f5c95a"]);
+  ring(R*.56,R*.88,24,0,["#173a9e","#2e7cf0","#5a35b8","#2e7cf0"]);
+  for (let i=0;i<12;i++){ const a=i/12*2*Math.PI, x=Math.cos(a)*R*.72, y=Math.sin(a)*R*.72;
+    c.beginPath(); c.arc(x,y,R*.14,0,7); c.fillStyle = i%2 ? "#c2203a" : "#1b8f6a"; c.fill(); c.stroke();
+    for (let k=0;k<6;k++){ c.beginPath(); c.moveTo(x,y); c.lineTo(x+Math.cos(k/6*2*Math.PI)*R*.14, y+Math.sin(k/6*2*Math.PI)*R*.14); c.stroke(); }
+    c.beginPath(); c.arc(x,y,R*.055,0,7); c.fillStyle = "#f5c95a"; c.fill(); c.stroke(); }
+  ring(R*.3,R*.56,12,Math.PI/12,["#c2203a","#f5c95a","#1f4fd1","#f5c95a"]);
+  for (let i=0;i<8;i++){ c.save(); c.rotate(i/8*2*Math.PI); c.beginPath(); c.ellipse(R*.17,0,R*.13,R*.06,0,0,7); c.fillStyle = i%2 ? "#2e7cf0" : "#7a45d8"; c.fill(); c.stroke(); c.restore(); }
+  c.beginPath(); c.arc(0,0,R*.08,0,7); c.fillStyle = "#fff3c4"; c.fill(); c.stroke();
+  c.lineWidth = s/80; c.beginPath(); c.arc(0,0,R*.975,0,7); c.stroke();
+  const g = c.createRadialGradient(0,0,0,0,0,R); g.addColorStop(0,"rgba(255,250,220,.45)"); g.addColorStop(.5,"rgba(255,255,255,.08)"); g.addColorStop(1,"rgba(0,0,20,.35)");
+  c.fillStyle = g; c.beginPath(); c.arc(0,0,R,0,7); c.fill();
+  c.restore();
+}
+drawRose($("#roseIntro")); drawRose($("#roseTop"));
+
+/* ---------- Audio: efectos y música sintetizada ---------- */
+let ac = null, sfxBus = null, musicBus = null;
+function audio(){
+  if (ac) return ac;
+  try {
+    ac = new (window.AudioContext||window.webkitAudioContext)();
+    sfxBus = ac.createGain(); sfxBus.gain.value = 1; sfxBus.connect(ac.destination);
+    musicBus = ac.createGain(); musicBus.gain.value = music ? 1 : 0; musicBus.connect(ac.destination);
+  } catch(e){ ac = null; }
+  return ac;
+}
+function tone(freq, dur=.15, type="sine", when=0, vol=.14, bus){
+  if (!audio()) return;
+  if (!bus && !sound) return;
+  try {
+    const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + when;
+    o.type = type; o.frequency.value = freq; o.connect(g); g.connect(bus || sfxBus);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + Math.min(.02, dur/4)); g.gain.exponentialRampToValueAtTime(.0001, t+dur);
+    o.start(t); o.stop(t+dur+.05);
+  } catch(e){}
+}
+function pad(freq, when, dur, vol){
+  try {
+    const t = ac.currentTime + when, g = ac.createGain();
+    g.gain.setValueAtTime(.0001,t); g.gain.linearRampToValueAtTime(vol,t+.8); g.gain.linearRampToValueAtTime(vol*.7,t+dur-.6); g.gain.linearRampToValueAtTime(.0001,t+dur);
+    g.connect(musicBus);
+    [0,-6,6].forEach(d => { const o = ac.createOscillator(); o.type = "sine"; o.frequency.value = freq; o.detune.value = d; o.connect(g); o.start(t); o.stop(t+dur+.1); });
+  } catch(e){}
+}
+const sfx = {
+  ok(){ [523,659,784,1047,1319].forEach((f,i)=>tone(f,.3,"triangle",i*.07)); tone(2093,.6,"sine",.35,.06); },
+  bad(){ tone(196,.45,"sawtooth",0,.09); tone(147,.6,"sawtooth",.14,.08); },
+  tick(){ tone(880,.05,"square",0,.05); },
+  turn(){ [392,523,659,784].forEach((f,i)=>tone(f,.22,"triangle",i*.06,.1)); },
+  click(){ tone(620,.06,"triangle",0,.07); },
+  drum(){ for (let k=0;k<20;k++) tone(95+Math.random()*40,.06,"triangle",k*.05,.07 + k*.004); tone(70,.4,"sine",1.0,.2); },
+  reelTick(when){ tone(1200,.03,"square",when,.04); },
+  fanfare(){ [[523,0],[659,.15],[784,.3],[1047,.45],[784,.7],[1047,.85]].forEach(([f,w])=>{ tone(f,.35,"sawtooth",w,.05); tone(f/2,.35,"triangle",w,.08); }); },
+  win(){ [523,659,784,659,784,1047,1319].forEach((f,i)=>tone(f,.34,"triangle",i*.13)); },
+  boom(){ tone(60+Math.random()*30,.5,"sine",0,.12); }
+};
+/* Música: progresión I–vi–IV–V en Do con colchón de cuerdas y arpegio de campanita */
+const PROG = [[261.63,329.63,392],[220,261.63,329.63],[174.61,220,261.63],[196,246.94,293.66]];
+let bar = 0, musicTimer = null;
+function musicBar(){
+  if (!ac || !music) return;
+  const ch = PROG[bar++ % 4], L = 2.8;
+  ch.forEach(f => pad(f/2, 0, L+.4, .018));
+  tone(ch[0]/4, L, "sine", 0, .05, musicBus);
+  [0,1,2,1,0,2,1,2].forEach((n,k) => tone(ch[n]*2, .5, "sine", k*(L/8), .025, musicBus));
+}
+function startMusic(){ if (!audio() || musicTimer) return; musicBar(); musicTimer = setInterval(musicBar, 2800); }
+
+/* ---------- Fondo animado: haces de luz y polvo dorado ---------- */
+const bg = $("#bg"), bx = bg.getContext("2d"), fx = $("#fx"), fxx = fx.getContext("2d");
+let dust = [];
+const archCv = document.createElement("canvas"), roseSrc = $("#roseTop");
+function buildArch(w,h){
+  archCv.width = w; archCv.height = h; const c = archCv.getContext("2d");
+  const xl = Math.max(12, w*.045), xr = w - xl, ys = h*.52, apex = h*.035, cx = w/2;
+  const path = d => { c.beginPath(); c.moveTo(xl-d, h+10); c.lineTo(xl-d, ys); c.quadraticCurveTo(xl-d, apex-d+(ys-apex)*.12, cx, apex-d); c.quadraticCurveTo(xr+d, apex-d+(ys-apex)*.12, xr+d, ys); c.lineTo(xr+d, h+10); };
+  const g = c.createLinearGradient(0,0,0,h); g.addColorStop(0,"#03061a"); g.addColorStop(1,"#060b26");
+  c.fillStyle = g; c.fillRect(0,0,w,h);
+  c.globalCompositeOperation = "destination-out"; path(0); c.closePath(); c.fill();
+  c.globalCompositeOperation = "source-over";
+  c.strokeStyle = "rgba(120,150,255,.07)"; c.lineWidth = 1;
+  for (let x=3; x<xl-3; x+=6){ [x, w-x].forEach(X => { c.beginPath(); c.moveTo(X, ys*.7); c.lineTo(X, h); c.stroke(); }); }
+  c.shadowColor = "rgba(245,201,90,.6)"; c.shadowBlur = 12;
+  c.strokeStyle = "rgba(245,201,90,.45)"; c.lineWidth = 2.5; path(0); c.stroke();
+  c.shadowBlur = 0; c.strokeStyle = "rgba(245,201,90,.14)"; c.lineWidth = 1.2; path(9); c.stroke();
+}
+function sizeCanvases(){ bg.width = innerWidth; bg.height = innerHeight; fx.width = innerWidth; fx.height = innerHeight; buildArch(innerWidth, innerHeight);
+  dust = Array.from({length: Math.min(110, innerWidth/11|0)}, () => ({x:Math.random()*bg.width, y:Math.random()*bg.height, r:.5+Math.random()*1.9, v:.15+Math.random()*.5, p:Math.random()*6})); }
+function drawBg(t){
+  const w = bg.width, h = bg.height, cx = w/2, cy = h*.13;
+  const g = bx.createLinearGradient(0,0,0,h); g.addColorStop(0,"#16296b"); g.addColorStop(.55,"#08102e"); g.addColorStop(1,"#0a0f2a");
+  bx.fillStyle = g; bx.fillRect(0,0,w,h);
+  // rosetón al fondo de la nave
+  const S = Math.min(w*.62, h*.7);
+  bx.save(); bx.translate(cx, cy); bx.rotate(t/60000); bx.globalAlpha = .26; bx.drawImage(roseSrc, -S/2, -S/2, S, S); bx.restore();
+  bx.globalAlpha = 1;
+  const halo = bx.createRadialGradient(cx,cy,0,cx,cy,S*.8); halo.addColorStop(0,"rgba(255,236,190,.22)"); halo.addColorStop(1,"rgba(255,236,190,0)");
+  bx.fillStyle = halo; bx.fillRect(0,0,w,h);
+  // rayos de luz que bajan del rosetón
+  bx.globalCompositeOperation = "lighter";
+  const cols = ["255,230,170","150,180,255","255,140,160","255,230,170","140,220,200","255,230,170","180,150,255","255,230,170","150,180,255"];
+  for (let k=0;k<9;k++){
+    const a = Math.PI/2 + (k-4)*.17 + Math.sin(t/4200 + k*1.7)*.035, L = h*1.25, wd = .045 + .02*Math.sin(t/2600 + k);
+    const lg = bx.createLinearGradient(cx, cy, cx + Math.cos(a)*L, cy + Math.sin(a)*L);
+    lg.addColorStop(0, `rgba(${cols[k]},.13)`); lg.addColorStop(1, `rgba(${cols[k]},0)`);
+    bx.fillStyle = lg; bx.beginPath(); bx.moveTo(cx, cy);
+    bx.lineTo(cx + Math.cos(a-wd)*L, cy + Math.sin(a-wd)*L); bx.lineTo(cx + Math.cos(a+wd)*L, cy + Math.sin(a+wd)*L); bx.closePath(); bx.fill();
+  }
+  bx.globalCompositeOperation = "source-over";
+  dust.forEach(d => { d.y -= d.v; d.x += Math.sin(t/1500 + d.p)*.25; if (d.y < -5){ d.y = h+5; d.x = Math.random()*w; }
+    bx.globalAlpha = .3 + .4*Math.sin(t/600 + d.p); bx.fillStyle = "#f5c95a"; bx.beginPath(); bx.arc(d.x,d.y,d.r,0,7); bx.fill(); });
+  bx.globalAlpha = 1;
+  bx.drawImage(archCv, 0, 0);
+  if (!reduce) requestAnimationFrame(drawBg);
+}
+addEventListener("resize", sizeCanvases); sizeCanvases(); requestAnimationFrame(drawBg);
+
+/* ---------- Partículas: confeti, chispas y fuegos artificiales ---------- */
+let parts = [], fxRunning = false;
+const PAL = ["#f5c95a","#ffffff","#58a6ff","#ff6b6b","#3ddc97","#c08bff"];
+function kick(){ if (!fxRunning){ fxRunning = true; requestAnimationFrame(fxLoop); } }
+function burst(x, y, n=60, spread=1){
+  if (reduce) return;
+  for (let i=0;i<n;i++){ const a = Math.random()*Math.PI*2, s = (3+Math.random()*7)*spread;
+    parts.push({k:"c", x, y, vx:Math.cos(a)*s, vy:Math.sin(a)*s - 4, r:4+Math.random()*5, rot:Math.random()*6, vr:-.2+Math.random()*.4, c:PAL[Math.random()*PAL.length|0], life:110+Math.random()*60}); }
+  kick();
+}
+function rain(){ if (reduce) return; for (let i=0;i<8;i++) setTimeout(() => burst(Math.random()*innerWidth, -20, 30, .6), i*220); }
+function rocket(){
+  if (reduce) return;
+  parts.push({k:"r", x:innerWidth*(.15+Math.random()*.7), y:innerHeight+10, vx:-1+Math.random()*2, vy:-(9+Math.random()*4.5), c:PAL[Math.random()*PAL.length|0], life:200, trail:[]});
+  kick();
+}
+function explode(p){
+  sfx.boom();
+  const n = 90, c2 = PAL[Math.random()*PAL.length|0];
+  for (let i=0;i<n;i++){ const a = i/n*Math.PI*2, s = 2.5+Math.random()*3.5;
+    parts.push({k:"s", x:p.x, y:p.y, vx:Math.cos(a)*s, vy:Math.sin(a)*s, c: i%3 ? p.c : c2, life:70+Math.random()*40, max:110}); }
+}
+function fireworks(count=12){ for (let i=0;i<count;i++) setTimeout(rocket, i*380 + Math.random()*200); }
+function fxLoop(){
+  fxx.clearRect(0,0,fx.width,fx.height);
+  const born = [];
+  parts = parts.filter(p => {
+    if (p.life-- <= 0) return false;
+    if (p.k === "r"){
+      p.trail.push([p.x,p.y]); if (p.trail.length > 10) p.trail.shift();
+      p.vy += .14; p.x += p.vx; p.y += p.vy;
+      if (p.vy > -1.2){ born.push(p); return false; }
+      fxx.globalCompositeOperation = "lighter";
+      p.trail.forEach(([x,y],i) => { fxx.globalAlpha = i/10; fxx.fillStyle = "#ffe9a8"; fxx.beginPath(); fxx.arc(x,y,2,0,7); fxx.fill(); });
+      return true;
+    }
+    if (p.k === "s"){
+      p.vy += .05; p.vx *= .975; p.vy *= .975; p.x += p.vx; p.y += p.vy;
+      fxx.globalCompositeOperation = "lighter"; fxx.globalAlpha = Math.min(1, p.life/50);
+      fxx.fillStyle = p.c; fxx.beginPath(); fxx.arc(p.x,p.y,2.2,0,7); fxx.fill();
+      fxx.globalAlpha *= .25; fxx.beginPath(); fxx.arc(p.x,p.y,6,0,7); fxx.fill();
+      return true;
+    }
+    if (p.y > fx.height + 40) return false;
+    p.vy += .18; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+    fxx.globalCompositeOperation = "source-over";
+    fxx.save(); fxx.translate(p.x,p.y); fxx.rotate(p.rot); fxx.globalAlpha = Math.min(1, p.life/40); fxx.fillStyle = p.c; fxx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2); fxx.restore();
+    return true;
+  });
+  born.forEach(explode);
+  fxx.globalAlpha = 1; fxx.globalCompositeOperation = "source-over";
+  if (parts.length) requestAnimationFrame(fxLoop); else { fxRunning = false; fxx.clearRect(0,0,fx.width,fx.height); }
+}
+function flashScreen(kind){ const s = $("#sweep"); s.className = "sweep"; void s.offsetWidth; s.classList.add(kind === "ok" ? "go-ok" : "go-bad"); }
+
+/* ---------- Telón de apertura ---------- */
+function openCurtain(){
+  const intro = $("#intro"); if (intro.classList.contains("open")) return;
+  audio(); if (ac && ac.state === "suspended") ac.resume();
+  sfx.fanfare(); startMusic();
+  intro.classList.add("open");
+  setTimeout(() => { burst(innerWidth/2, innerHeight*.35, 120, 1.2); }, 500);
+  setTimeout(() => intro.hidden = true, reduce ? 0 : 2000);
+}
+$("#intro").addEventListener("click", openCurtain);
+if (reduce) { /* sin animación: el telón se abre al instante al pulsar */ }
+
+/* ---------- Configuración ---------- */
+function bindSeg(id, key, cast=Number, after){
+  const el = $(id);
+  const paint = () => el.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(cast(b.dataset.v) === cfg[key])));
+  el.addEventListener("click", e => { const b = e.target.closest("button"); if(!b) return; cfg[key] = cast(b.dataset.v); paint(); sfx.click(); after && after(); saveCfg(); });
+  paint(); el._paint = paint;
+}
+function renderTeamInputs(){
+  const solo = cfg.mode === "solo", n = solo ? 1 : cfg.count;
+  $("#countField").hidden = solo;
+  $("#namesLabel").textContent = solo ? "Tu nombre" : "Nombres de los equipos";
+  const box = $("#teamInputs"); box.innerHTML = "";
+  for (let i=0;i<n;i++){
+    const w = document.createElement("label"); w.className = "team-in"; w.style.setProperty("--c", COLORS[i]);
+    w.innerHTML = `<span class="av"></span><input id="team${i}" maxlength="22" aria-label="Nombre ${i+1}">`;
+    const inp = w.querySelector("input"), av = w.querySelector(".av");
+    inp.value = solo ? cfg.solo : cfg.names[i];
+    av.textContent = initial(inp.value || "?");
+    inp.addEventListener("input", () => { if (solo) cfg.solo = inp.value; else cfg.names[i] = inp.value; av.textContent = initial(inp.value || "?"); saveCfg(); });
+    box.appendChild(w);
+  }
+  updatePool();
+}
+function renderCats(){
+  const box = $("#cats"); box.innerHTML = "";
+  for (const [k,v] of Object.entries(CATS)){
+    const n = Q.filter(q => q[0] === k).length;
+    const b = document.createElement("button"); b.className = "cat"; b.style.setProperty("--c", CAT_STYLE[k].c);
+    b.setAttribute("aria-pressed", String(cfg.cats.includes(k)));
+    b.innerHTML = `<span class="ic">${icon(k)}</span><span class="t"><b>${esc(v)}</b><span>${n} preguntas</span></span><span class="chk">✓</span>`;
+    b.onclick = () => {
+      const on = cfg.cats.includes(k);
+      if (on && cfg.cats.length === 1) return;
+      cfg.cats = on ? cfg.cats.filter(c => c !== k) : [...cfg.cats, k];
+      b.setAttribute("aria-pressed", String(!on)); sfx.click(); updatePool(); saveCfg();
+    };
+    box.appendChild(b);
+  }
+}
+const pool = () => Q.filter(q => cfg.cats.includes(q[0]) && (!cfg.diff || q[1] === cfg.diff));
+function updatePool(){
+  const n = pool().length, players = cfg.mode === "solo" ? 1 : cfg.count, need = players * cfg.rounds;
+  const play = Math.min(need, Math.floor(n/players)*players);
+  $("#poolNote").innerHTML = n >= need
+    ? `<b>${need}</b> preguntas en esta partida, de ${n} disponibles. La última ronda es la <b>ronda de oro</b>: puntos dobles.`
+    : `Con esta selección hay ${n} preguntas: se jugarán <b>${play}</b> (${play/players} por ${players>1?"equipo":"jugador"}). Añade categorías o usa dificultad mixta para jugar las ${need}.`;
+  $("#startBtn").disabled = n < players;
+}
+
+/* ---------- Juego ---------- */
+function show(id){
+  ["#vSetup","#vGame","#vEnd"].forEach(v => $(v).hidden = v !== id);
+  $("#quitBtn").hidden = id !== "#vGame";
+  $("#rays").hidden = id === "#vSetup";
+  window.scrollTo(0,0);
+}
+function countdown(then){
+  if (reduce){ then(); return; }
+  const el = $("#count"), seq = ["3","2","1","¡A jugar!"]; let k = 0;
+  el.hidden = false;
+  (function step(){
+    if (k >= seq.length){ el.hidden = true; then(); return; }
+    el.innerHTML = `<b class="${k===3?"go":""}">${seq[k]}</b>`;
+    if (k < 3) tone(660,.25,"triangle",0,.13); else { sfx.fanfare(); burst(innerWidth/2, innerHeight/2, 120, 1.3); }
+    k++; setTimeout(step, k < 4 ? 750 : 950);
+  })();
+}
+function startGame(){
+  const players = cfg.mode === "solo" ? 1 : cfg.count;
+  const p = shuffle(pool());
+  const total = Math.min(players*cfg.rounds, Math.floor(p.length/players)*players);
+  G = {
+    teams: Array.from({length:players}, (_,i) => ({
+      name: (players===1 ? cfg.solo : cfg.names[i] || "").trim() || (players===1 ? "Jugador" : DEF_NAMES[i]),
+      color: COLORS[i], score:0, shown:0, hits:0, streak:0, best:0, life:{fifty:1,time:1,skip:1}
+    })),
+    queue: p.slice(0,total), reserve: p.slice(total), i:0, total, results:[], locked:true
+  };
+  renderBoard(); show("#vGame"); const me = G; countdown(() => { if (G === me) loadQ(); });
+}
+const cur = () => G.queue[G.i];
+const turnTeam = () => G.teams[G.i % G.teams.length];
+const isGold = k => G.total >= G.teams.length*3 && k >= G.total - G.teams.length;
+
+function renderBoard(){
+  $("#board").innerHTML = G.teams.map((t,i) => `<div class="score ${t===G.active?"on":""} ${t.streak>=3?"hot":""}" id="sc${i}" style="--c:${t.color}">
+    <span class="av">${esc(initial(t.name))}</span><span class="nm">${esc(t.name)}</span>
+    <span class="pts" id="pts${i}">${t.shown}</span>${t.streak>=2?`<span class="streak">Racha ×${t.streak}</span>`:""}</div>`).join("");
+}
+function countUp(t){
+  const i = G.teams.indexOf(t), el = $("#pts"+i), from = t.shown, to = t.score, t0 = performance.now();
+  t.shown = to;
+  $("#sc"+i)?.classList.add("bump");
+  if (reduce || !el){ if (el) el.textContent = to; return; }
+  (function step(now){ const k = Math.min(1,(now-t0)/800); if (el.isConnected) el.textContent = Math.round(from + (to-from)*(1-Math.pow(1-k,3))); if (k<1) requestAnimationFrame(step); })(t0);
+}
+function renderProgress(){
+  $("#progress").innerHTML = Array.from({length:G.total}, (_,k) =>
+    `<i class="${k<G.i ? (G.results[k]?"done-ok":"done-bad") : k===G.i ? "now" : ""} ${isGold(k)?"g":""}"></i>`).join("");
+  $("#progtxt").textContent = isGold(G.i) ? `Ronda de oro · Pregunta ${G.i+1} de ${G.total}` : `Pregunta ${G.i+1} de ${G.total}`;
+}
+
+/* telón de turno con ruleta de categorías */
+function splash(team, then){
+  if (reduce){ then(); return; }
+  const s = $("#splash"), q = cur(), gold = isGold(G.i), multi = G.teams.length > 1;
+  s.style.setProperty("--c", team.color);
+  const keys = Object.keys(CATS), items = [];
+  for (let k=0;k<18;k++) items.push(keys[Math.random()*keys.length|0]);
+  items.push(q[0]);
+  const H = 66;
+  $("#splashIn").innerHTML = `
+    ${gold ? `<div class="goldban">★ PREGUNTA DE ORO · ×2 ★</div>` : ""}
+    <div class="av">${multi ? esc(initial(team.name)) : "?"}</div>
+    <small>${multi ? "Turno de" : "Siguiente pregunta"}</small>
+    ${multi ? `<h2>${esc(team.name)}</h2>` : ""}
+    <div class="reel" id="reel"><div class="strip" id="strip">${items.map(k => `<div style="--c:${CAT_STYLE[k].c}">${icon(k)}${esc(CATS[k])}</div>`).join("")}</div></div>
+    <div class="pts" id="splPts">${"★".repeat(q[1])} ${DIFF_NAME[q[1]]} · ${DIFF_PTS[q[1]]*(gold?2:1)} pts</div>
+    <span class="skip">Toca para saltar</span>`;
+  s.hidden = false; gold ? sfx.fanfare() : sfx.turn();
+  const strip = $("#strip"), reel = $("#reel"), dur = 1500;
+  strip.style.transform = "translateY(0)";
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    strip.style.transition = `transform ${dur}ms cubic-bezier(.12,.75,.2,1)`;
+    strip.style.transform = `translateY(${-(items.length-1)*H}px)`;
+  }));
+  for (let k=0;k<16;k++) sfx.reelTick(.25 + (dur/1000 - .3)*(1 - Math.pow(1 - k/16, 2.2)));
+  const my = ++qToken; let done = false;
+  const go = () => { if (done || my !== qToken) return; done = true; s.hidden = true; s.onclick = null; then(); };
+  setTimeout(() => { if (my !== qToken) return; reel.classList.add("landed"); $("#splPts").classList.add("show"); tone(1568,.25,"triangle",0,.1); }, dur + 150);
+  s.onclick = go; setTimeout(go, dur + (gold ? 1900 : 1300));
+}
+
+function loadQ(){
+  const q = cur(), team = turnTeam();
+  G.locked = true; G.stealFrom = null; G.tried = new Set(); G.active = team;
+  clearInterval(tick);
+  renderBoard(); renderProgress();
+  splash(team, () => paintQ(q, team));
+}
+function paintQ(q, team){
+  const st = CAT_STYLE[q[0]], gold = isGold(G.i);
+  G.cur = q; G.locked = true;
+  G.opts = shuffle(q[3].map((t,i) => ({t, ok:i===0})));
+  const qp = $("#qpanel"); qp.classList.remove("flash-ok","flash-bad"); qp.classList.toggle("gold", gold);
+  $("#goldTag").hidden = !gold;
+  $("#qCat").style.setProperty("--c", st.c);
+  $("#qCat").innerHTML = `${icon(q[0]).replace('<svg','<svg width="14" height="14"')}${esc(CATS[q[0]])}`;
+  $("#qDiff").innerHTML = `<span class="stars">${"★".repeat(q[1])}${"☆".repeat(3-q[1])}</span>${DIFF_NAME[q[1]]} · ${DIFF_PTS[q[1]]*(gold?2:1)} pts`;
+  $("#qText").innerHTML = q[2].split(" ").map((w,k) => `<span class="w" style="animation-delay:${k*45}ms">${esc(w)}</span>`).join(" ");
+  $("#reveal").hidden = true;
+  setTurn(team);
+  const box = $("#opts"); box.innerHTML = "";
+  const base = q[2].split(" ").length*45 + 150;
+  G.opts.forEach((o,i) => {
+    const b = document.createElement("button"); b.className = "opt flip"; b.style.animationDelay = (base + i*110) + "ms";
+    b.innerHTML = `<span class="face"><span class="k">${"ABCD"[i]}</span><span>${esc(o.t)}</span></span>`;
+    b.onclick = () => answer(i);
+    b.addEventListener("animationend", e => { if (e.animationName === "flip") b.classList.remove("flip"); });
+    box.appendChild(b);
+    setTimeout(() => tone(440 + i*110, .08, "triangle", 0, .05), reduce ? 0 : base + i*110);
+  });
+  $("#life").hidden = false; paintLife(team);
+  const my = qToken, ready = reduce ? 0 : base + 3*110 + 450;
+  G.max = cfg.time; G.left = cfg.time; paintRing();
+  setTimeout(() => { if (!G || my !== qToken || G.cur !== q) return; G.locked = false; startTimer(cfg.time); }, ready);
+}
+function setTurn(team){
+  G.active = team;
+  const el = $("#qTurn");
+  el.style.setProperty("--c", team.color);
+  el.hidden = G.teams.length < 2;
+  el.textContent = G.stealFrom ? `¡Robo! ${team.name}` : team.name;
+  renderBoard();
+}
+function paintLife(team){
+  $("#l5050").disabled = !team.life.fifty || !!G.stealFrom;
+  $("#lTime").disabled = !team.life.time || !cfg.time || !!G.stealFrom;
+  $("#lSkip").disabled = !team.life.skip || !G.reserve.length || !!G.stealFrom;
+}
+
+const CIRC = 2*Math.PI*42;
+function paintRing(){
+  const r = $("#ring"), pr = $("#ringPr");
+  pr.style.strokeDasharray = CIRC;
+  if (!G.max){ r.classList.add("off"); r.classList.remove("low"); pr.style.strokeDashoffset = 0; $("#secs").textContent = "∞"; return; }
+  r.classList.remove("off");
+  pr.style.strokeDashoffset = CIRC * (1 - Math.max(0, G.left/G.max));
+  $("#secs").textContent = Math.max(0, Math.ceil(G.left));
+  r.classList.toggle("low", G.left <= 5 && G.left > 0);
+}
+function startTimer(sec){
+  clearInterval(tick);
+  G.max = sec; G.left = sec; paintRing();
+  if (!sec) return;
+  let lastWhole = sec;
+  tick = setInterval(() => {
+    G.left -= .1;
+    const w = Math.ceil(G.left);
+    if (w !== lastWhole){ lastWhole = w; if (w <= 5 && w > 0) sfx.tick(); }
+    paintRing();
+    if (G.left <= 0){ clearInterval(tick); answer(-1); }
+  }, 100);
+}
+
+function stamp(word, pts, kind){
+  $("#qpanel").querySelectorAll(".stamp").forEach(e => e.remove());
+  const d = document.createElement("div"); d.className = "stamp " + kind;
+  d.innerHTML = `<b>${esc(word)}</b>${pts ? `<span>${esc(pts)}</span>` : ""}`;
+  $("#qpanel").appendChild(d); setTimeout(() => d.remove(), 1900);
+}
+
+/* respuesta: suspenso dorado + redoble, luego revelación */
+function answer(i){
+  if (!G || G.locked) return;
+  const btns = [...$("#opts").children];
+  if (i >= 0 && (G.tried.has(i) || btns[i]?.disabled)) return;
+  G.locked = true; clearInterval(tick); $("#ring").classList.remove("low");
+  const left = G.left, my = qToken;
+  if (i >= 0) G.tried.add(i);
+  btns.forEach(b => { b.disabled = true; b.classList.remove("flip"); });
+  if (i >= 0 && !reduce){
+    btns[i].classList.add("pick"); sfx.drum();
+    setTimeout(() => { if (G && my === qToken) resolve(i, left); }, 1100);
+  } else resolve(i, left);
+}
+function resolve(i, left){
+  const q = cur(), team = G.active, qp = $("#qpanel"), btns = [...$("#opts").children], gold = isGold(G.i);
+  const okIdx = G.opts.findIndex(o => o.ok);
+  btns.forEach(b => b.classList.remove("pick"));
+  qp.classList.remove("flash-ok","flash-bad"); void qp.offsetWidth;
+
+  if (i === okIdx){
+    let pts = DIFF_PTS[q[1]] * (gold ? 2 : 1), bonus = 0;
+    if (G.stealFrom) pts = Math.round(pts/2);
+    else if (cfg.time) bonus = Math.round(Math.max(0,left)) * 5;
+    team.streak++; team.best = Math.max(team.best, team.streak);
+    const streakBonus = !G.stealFrom && team.streak >= 3 ? 50 : 0;
+    const total = pts + bonus + streakBonus;
+    team.score += total; team.hits++;
+    G.results[G.i] = true;
+    btns[i].classList.add("right"); btns.forEach((b,k) => k!==i && b.classList.add("dim"));
+    qp.classList.add("flash-ok"); sfx.ok(); flashScreen("ok");
+    const r = btns[i].getBoundingClientRect(); burst(r.left + r.width/2, r.top + r.height/2, gold ? 140 : 80, gold ? 1.3 : 1);
+    if (gold) { fireworks(3); }
+    stamp(gold ? "¡GLORIOSO!" : "¡CORRECTO!", `+${total}`, "ok");
+    renderBoard(); countUp(team);
+    const extras = [bonus && `${bonus} por rapidez`, streakBonus && `${streakBonus} por racha`].filter(Boolean).join(" y ");
+    reveal(true, `¡Correcto, ${team.name}!` + (extras ? ` (incluye ${extras})` : ""));
+    return;
+  }
+  team.streak = 0;
+  if (i >= 0) btns[i].classList.add("wrong");
+  qp.classList.add("flash-bad"); sfx.bad(); flashScreen("bad"); renderBoard();
+  stamp(i < 0 ? "¡TIEMPO!" : "¡INCORRECTO!", "", "bad");
+  if (!G.stealFrom && G.teams.length > 1){
+    reveal(false, i < 0 ? `¡Se acabó el tiempo, ${team.name}!` : `Incorrecto, ${team.name}.`, true);
+    return;
+  }
+  G.results[G.i] = false;
+  btns[okIdx].classList.add("right");
+  reveal(false, i < 0 ? "¡Se acabó el tiempo!" : "Incorrecto.");
+}
+
+function reveal(ok, msg, offerSteal=false){
+  $("#life").hidden = true;
+  const q = cur(), v = $("#verdict");
+  v.textContent = msg; v.className = "verdict " + (ok ? "ok" : "bad");
+  $("#ref").textContent = offerSteal ? "" : q[4];
+  $("#expl").textContent = offerSteal ? "Otro equipo puede robar la pregunta por la mitad de los puntos." : (ok ? q[5] : `La respuesta correcta era: ${q[3][0]}. ${q[5]}`);
+  const box = $("#revealBtns"); box.innerHTML = "";
+  if (offerSteal){
+    G.teams.filter(t => t !== turnTeam()).forEach(t => {
+      const b = document.createElement("button"); b.className = "next"; b.style.background = t.color; b.style.color = "#0a1030"; b.style.boxShadow = "0 5px 0 rgba(0,0,0,.35)";
+      b.textContent = `Roba ${t.name}`; b.onclick = () => steal(t); box.appendChild(b);
+    });
+    const n = document.createElement("button"); n.className = "ghost"; n.textContent = "Nadie roba";
+    n.onclick = () => { G.results[G.i] = false; $("#opts").children[G.opts.findIndex(o=>o.ok)].classList.add("right"); G.stealFrom = turnTeam(); reveal(false, "Nadie robó la pregunta."); };
+    box.appendChild(n);
+  } else {
+    const last = G.i + 1 >= G.total;
+    const b = document.createElement("button"); b.className = "next"; b.id = "nextBtn";
+    b.textContent = last ? "Ver resultados" : "Siguiente pregunta";
+    b.onclick = next; box.appendChild(b);
+  }
+  const r = $("#reveal"); r.hidden = false; r.classList.remove("enter"); void r.offsetWidth; r.classList.add("enter");
+  box.querySelector("button")?.focus({preventScroll:true});
+}
+function steal(t){
+  G.stealFrom = turnTeam();
+  $("#reveal").hidden = true;
+  [...$("#opts").children].forEach((b,i) => { if (!G.tried.has(i) && !b.classList.contains("gone")) b.disabled = false; });
+  setTurn(t); sfx.turn();
+  G.locked = false;
+  startTimer(cfg.time ? Math.max(10, Math.round(cfg.time/2)) : 0);
+}
+function next(){ G.i++; if (G.i >= G.total) return finish(); loadQ(); }
+
+$("#l5050").onclick = () => {
+  const t = G.active; if (!t.life.fifty || G.locked) return; t.life.fifty = 0;
+  const wrong = shuffle(G.opts.map((o,i)=>o.ok?-1:i).filter(i=>i>=0)).slice(0,2);
+  wrong.forEach(i => { const b = $("#opts").children[i]; b.classList.add("gone"); b.disabled = true; });
+  paintLife(t); tone(660,.15,"triangle"); tone(330,.2,"triangle",.08);
+};
+$("#lTime").onclick = () => {
+  const t = G.active; if (!t.life.time || G.locked || !cfg.time) return; t.life.time = 0;
+  G.left += 15; G.max = Math.max(G.max, G.left); paintRing(); paintLife(t); tone(990,.15,"triangle"); tone(1320,.2,"triangle",.08);
+};
+$("#lSkip").onclick = () => {
+  const t = G.active; if (!t.life.skip || G.locked || !G.reserve.length) return; t.life.skip = 0;
+  G.queue[G.i] = G.reserve.shift(); tone(520,.15,"triangle");
+  clearInterval(tick); qToken++; paintQ(cur(), t);
+};
+
+/* inclinación 3D del panel con el ratón */
+if (!reduce && matchMedia("(hover:hover)").matches){
+  const stage = $("#stage"), qp = $("#qpanel");
+  stage.addEventListener("mousemove", e => { const r = stage.getBoundingClientRect();
+    const x = (e.clientX - r.left)/r.width - .5, y = (e.clientY - r.top)/r.height - .5;
+    qp.style.transform = `rotateY(${x*5}deg) rotateX(${-y*4}deg)`; });
+  stage.addEventListener("mouseleave", () => qp.style.transform = "");
+}
+
+/* ---------- Final ---------- */
+function finish(){
+  clearInterval(tick); show("#vEnd"); sfx.win(); rain(); fireworks(14);
+  const r = G.teams.slice().sort((a,b)=>b.score-a.score);
+  const order = r.length >= 3 ? [1,0,2] : r.length === 2 ? [1,0] : [0];
+  const H = [210,155,120];
+  const crown = `<svg class="cr" viewBox="0 0 40 26"><path d="M3 23 1 6l10 8 9-13 9 13 10-8-2 17z" fill="#f5c95a" stroke="#6d4c0c" stroke-width="1.5"/><circle cx="20" cy="15" r="2.5" fill="#e0475b"/></svg>`;
+  $("#podium").innerHTML = order.filter(i=>r[i]).map(i => {
+    const t = r[i];
+    return `<div class="step" style="--c:${t.color}"><div class="av" style="animation-delay:${1 + (2-i)*.25}s">${i===0?crown:""}${esc(initial(t.name))}</div><span class="who">${esc(t.name)}</span>
+      <span class="p">${t.score} pts</span><span class="s">${t.hits} aciertos · mejor racha ${t.best}</span>
+      <div class="bar" style="height:${H[i]}px;animation-delay:${(2-i)*.25}s">${i+1}</div></div>`;
+  }).join("");
+  $("#restList").innerHTML = r.slice(3).map((t,k)=>`<span class="pill" style="font-size:.9rem">${k+4}. ${esc(t.name)} · ${t.score} pts</span>`).join("");
+  $("#endTitle").textContent = r.length > 1 ? (r[0].score === r[1].score ? "¡Empate! Gloria a Dios" : `¡Gana ${r[0].name}!`) : `${r[0].name}: ${r[0].score} puntos`;
+}
+
+/* ---------- Controles generales ---------- */
+$("#startBtn").onclick = () => { audio(); startMusic(); startGame(); };
+$("#againBtn").onclick = startGame;
+$("#setupBtn").onclick = () => show("#vSetup");
+$("#quitBtn").onclick = () => { clearInterval(tick); qToken++; $("#splash").hidden = true; $("#count").hidden = true; G = null; show("#vSetup"); };
+$("#allCats").onclick = () => { cfg.cats = Object.keys(CATS); renderCats(); updatePool(); saveCfg(); sfx.click(); };
+$("#conPreset").onclick = () => {
+  cfg.cats = ["con"]; cfg.diff = 0; $("#diffSeg")._paint(); renderCats(); updatePool(); saveCfg(); sfx.click();
+  $("#startBtn").scrollIntoView({behavior: reduce ? "auto" : "smooth", block:"center"});
+};
+$("#soundBtn").onclick = e => { sound = !sound; e.currentTarget.setAttribute("aria-pressed", String(sound)); };
+$("#musicBtn").onclick = e => {
+  music = !music; e.currentTarget.setAttribute("aria-pressed", String(music));
+  if (audio()) { musicBus.gain.setTargetAtTime(music ? 1 : 0, ac.currentTime, .2); if (music) startMusic(); }
+};
+$("#fsBtn").onclick = () => { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(()=>{}); } catch(e){} };
+document.addEventListener("keydown", e => {
+  const k = e.key.toLowerCase();
+  if (!$("#intro").hidden){ if (k === "enter" || k === " "){ e.preventDefault(); openCurtain(); } return; }
+  if ($("#vGame").hidden || e.target.tagName === "INPUT" || !G) return;
+  const map = {a:0,b:1,c:2,d:3,"1":0,"2":1,"3":2,"4":3};
+  if (!$("#splash").hidden && (k === "enter" || k === " ")){ e.preventDefault(); $("#splash").click(); return; }
+  if (k in map && !G.locked){ e.preventDefault(); answer(map[k]); }
+  else if ((k === "enter" || k === " ") && $("#nextBtn") && !$("#reveal").hidden){ e.preventDefault(); next(); }
+});
+
+$("#stQ").textContent = Q.length;
+$("#conCount").textContent = `${Q.filter(q=>q[0]==="con").length} preguntas.`;
+bindSeg("#modeSeg","mode",String,renderTeamInputs);
+bindSeg("#countSeg","count",Number,renderTeamInputs);
+bindSeg("#roundSeg","rounds",Number,updatePool);
+bindSeg("#timeSeg","time",Number);
+bindSeg("#diffSeg","diff",Number,updatePool);
+renderCats(); renderTeamInputs();
+</script>
+
+</body>
+</html>
