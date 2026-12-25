@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="35%" r="75%">
+      <stop offset="0" stop-color="#2a47b0"/>
+      <stop offset=".6" stop-color="#13235e"/>
+      <stop offset="1" stop-color="#070d26"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff3c4"/>
+      <stop offset=".5" stop-color="#f5c95a"/>
+      <stop offset="1" stop-color="#b3801c"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <!-- rosetón: pétalos de vitral -->
+  <g stroke="#0a0f2a" stroke-width="1.2">
+    <path d="M32 32 L32 9 A23 23 0 0 1 48.3 15.7 Z" fill="#c2203a"/>
+    <path d="M32 32 L48.3 15.7 A23 23 0 0 1 55 32 Z" fill="#1f4fd1"/>
+    <path d="M32 32 L55 32 A23 23 0 0 1 48.3 48.3 Z" fill="#1b8f6a"/>
+    <path d="M32 32 L48.3 48.3 A23 23 0 0 1 32 55 Z" fill="#7a45d8"/>
+    <path d="M32 32 L32 55 A23 23 0 0 1 15.7 48.3 Z" fill="#c2203a"/>
+    <path d="M32 32 L15.7 48.3 A23 23 0 0 1 9 32 Z" fill="#1f4fd1"/>
+    <path d="M32 32 L9 32 A23 23 0 0 1 15.7 15.7 Z" fill="#1b8f6a"/>
+    <path d="M32 32 L15.7 15.7 A23 23 0 0 1 32 9 Z" fill="#7a45d8"/>
+  </g>
+  <circle cx="32" cy="32" r="23" fill="none" stroke="url(#gold)" stroke-width="4"/>
+  <!-- cruz dorada -->
+  <path d="M28.5 14h7v12.5H48v7H35.5V50h-7V33.5H16v-7h12.5z" fill="url(#gold)" stroke="#5a3d08" stroke-width="1.2" stroke-linejoin="round"/>
+</svg>
